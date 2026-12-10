@@ -1,0 +1,17 @@
+{
+  "name": "Kisah Para Nabi – Ibnu Katsir",
+  "short_name": "Kisah Nabi",
+  "description": "Aplikasi ulang kaji interaktif Kisah Para Nabi karya Ibnu Katsir dalam Bahasa Melayu.",
+  "lang": "ms",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4ecd8",
+  "theme_color": "#7a4b1e",
+  "icons": [
+    { "src": "img/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

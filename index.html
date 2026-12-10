@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kisah Para Nabi – Ibnu Katsir</title>
+<meta name="description" content="Aplikasi ulang kaji interaktif Kisah Para Nabi karya Ibnu Katsir dalam Bahasa Melayu.">
+<meta name="theme-color" content="#7a4b1e">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/ikon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kisah Nabi">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Pasang tema lebih awal supaya tiada "kelipan" warna.
+  (function () {
+    try {
+      // Mod cerah ialah lalai; mod gelap hanya jika pengguna memilihnya.
+      var t = localStorage.getItem('kpn-tema') === 'gelap' ? 'gelap' : 'cerah';
+      document.documentElement.setAttribute('data-tema', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#utama">Langkau ke kandungan</a>
+
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="Laman utama">
+    <span class="brand-logo" aria-hidden="true"></span>
+    <span class="brand-text"><b>Kisah Para Nabi</b><small>Ibnu Katsir · Nota Ulang Kaji</small></span>
+  </a>
+  <div class="topbar-actions">
+    <a class="icon-btn" href="#/cari" aria-label="Cari" title="Cari"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 1h5v1h1v1h1v1h1v5h-1v1h-1v1h-1v1H5v-1H4v-1H3V9H2V4h1V3h1V2h1zM5 3v1H4v5h1v1h5V9h1V4h-1V3z"/><path d="M11 11h2v1h1v1h1v2h-2v-1h-1v-1h-1z"/></svg></a>
+    <button class="icon-btn" id="btn-pasang" hidden aria-label="Pasang aplikasi ke peranti" title="Pasang ke peranti"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 1h2v7h2V7h1v1h-1v1h-1v1H9v1H7v-1H6V9H5V8H4V7h1v1h2zM1 10h2v3h10v-3h2v5H1z"/></svg></button>
+    <button class="icon-btn" id="btn-tema" aria-label="Tukar mod cerah/gelap" title="Mod cerah/gelap"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h4v1H8v1H7v2H6v4h1v1h1v1h2v1h3v-1h1v2h-1v1h-1v1H9v1H6v-1H4v-1H3v-1H2v-2H1V6h1V4h1V3h1V2h2z"/></svg></button>
+    <button class="icon-btn" id="btn-menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg></button>
+  </div>
+  <nav id="nav" class="nav" aria-label="Navigasi utama">
+    <a href="#/">Utama</a>
+    <a href="#/salasilah">Salasilah</a>
+    <a href="#/peta">Peta Besar</a>
+    <a href="#/jadual">Jadual Perbandingan</a>
+    <a href="#/kuiz">Kuiz Gabungan</a>
+    <a href="#/cari">Cari</a>
+    <a href="#/tentang">Tentang Kitab</a>
+  </nav>
+</header>
+
+<main id="utama" tabindex="-1">
+  <div class="loading">Memuatkan…</div>
+</main>
+
+<footer class="footer">
+  <p>Disusun berdasarkan <i>Kisah Para Nabi</i> karya Ibnu Katsir (edisi terjemahan Indonesia, Versi Tahqiq, Ummul Qura 2013). Setiap isi disertakan nombor <b>halaman bercetak</b> buku untuk semakan.</p>
+  <p>Ilustrasi: seni piksel SVG asli tanpa gambar wajah atau tubuh para nabi. Peta: © penyumbang <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Leaflet.</p>
+</footer>
+
+<button class="btn-atas" id="btn-atas" hidden aria-label="Kembali ke atas" title="Kembali ke atas"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M7 2h2v1h1v1h1v1h1v1h1v2H10v6H6V8H3V6h1V5h1V4h1V3h1z"/></svg></button>
+
+<div class="dialog-latar" id="dialog-pasang" hidden>
+  <div class="dialog kad" role="dialog" aria-modal="true" aria-labelledby="dialog-pasang-tajuk">
+    <h2 id="dialog-pasang-tajuk">Pasang ke peranti</h2>
+    <div id="dialog-pasang-isi"></div>
+    <div class="btn-baris"><button class="btn utama" id="dialog-pasang-tutup">Faham</button></div>
+  </div>
+</div>
+
+<!-- Senarai bab (dikemas kini setiap batch), kemudian aplikasi memuatkan fail data bab yang sudah siap. -->
+<script src="data/manifest.js"></script>
+<script src="js/icons.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="js/app.js"></script>
+<script src="js/pasang.js"></script>
+</body>
+</html>
