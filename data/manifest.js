@@ -5,7 +5,7 @@
  * Halaman = nombor halaman BERCETAK buku.
  */
 window.KPN_MANIFEST = {
-  versi: "Batch 10",
+  versi: "Batch 11",
   dikemaskini: "2026-12-10",
   bab: [
     { id: "adam", no: 1, tajuk: "Nabi Adam a.s.", arab: "آدم", jenis: "nabi", hlm: "31–110", batch: 1, warna: "#3f7d4e", ikon: "pokok", fail: "data/01-adam.js", siap: true },
@@ -25,7 +25,7 @@ window.KPN_MANIFEST = {
     { id: "yunus", no: 12, tajuk: "Nabi Yunus a.s.", arab: "يونس", jenis: "nabi", hlm: "451–464", batch: 8, warna: "#1f6f9a", ikon: "ombak", fail: "data/12-yunus.js", siap: true },
     { id: "musa-1", no: 13, tajuk: "Nabi Musa a.s. – Bahagian 1", arab: "موسى", jenis: "nabi", hlm: "465–519", batch: 9, warna: "#8b3a3a", ikon: "tongkat", fail: "data/13a-musa-1.js", siap: true },
     { id: "musa-2", no: 13, tajuk: "Nabi Musa a.s. – Bahagian 2", arab: "موسى", jenis: "nabi", hlm: "520–586", batch: 10, warna: "#7d3434", ikon: "ombak", fail: "data/13b-musa-2.js", siap: true },
-    { id: "musa-3", no: 13, tajuk: "Nabi Musa a.s. – Bahagian 3", arab: "موسى", jenis: "nabi", hlm: "587–642", batch: 11, warna: "#743030", ikon: "skrol", fail: "data/13c-musa-3.js", siap: false },
+    { id: "musa-3", no: 13, tajuk: "Nabi Musa a.s. – Bahagian 3", arab: "موسى", jenis: "nabi", hlm: "587–642", batch: 11, warna: "#743030", ikon: "skrol", fail: "data/13c-musa-3.js", siap: true },
     { id: "musa-4", no: 13, tajuk: "Nabi Musa a.s. – Bahagian 4", arab: "موسى", jenis: "nabi", hlm: "643–672", batch: 12, warna: "#6a2c2c", ikon: "khemah", fail: "data/13d-musa-4.js", siap: false },
     { id: "yusya", no: 14, tajuk: "Nabi Yusya' a.s.", arab: "يوشع", jenis: "nabi", hlm: "673–688", batch: 12, warna: "#b07a1f", ikon: "matahari", fail: "data/14-yusya.js", siap: false },
     { id: "khidir-ilyas", no: 15, tajuk: "Nabi Khidir & Nabi Ilyas a.s.", arab: "الخضر · إلياس", jenis: "nabi", hlm: "689–722", batch: 13, warna: "#2f7d5a", ikon: "perahu", fail: "data/15-khidir-ilyas.js", siap: false },

@@ -22,6 +22,7 @@
    - Fail PDF bahagian 8 (`Kisah_Para_Nabi_428-468.pdf`): halaman PDF = halaman bercetak − 423 (hlm. 424 = PDF 1). Tiada halaman kosong dalam hlm. 424–464.
    - Fail PDF bahagian 9 (`Kisah_Para_Nabi_469-523.pdf`): halaman PDF = halaman bercetak − 464 (hlm. 465 = PDF 1). Tiada halaman kosong dalam hlm. 465–519.
    - Fail PDF bahagian 10 (`Kisah_Para_Nabi_524-590.pdf`): halaman PDF = halaman bercetak − 519 (hlm. 520 = PDF 1). Tiada halaman kosong dalam hlm. 520–586.
+   - Fail PDF bahagian 11 (`Kisah_Para_Nabi_591-646.pdf`): halaman PDF = halaman bercetak − 586 (hlm. 587 = PDF 1). Tiada halaman kosong dalam hlm. 587–642.
    - Offset untuk bahagian PDF seterusnya perlu disemak semula setiap kali.
 5. **Halaman akhir buku** belum diketahui (pasal terakhir bermula hlm. 960; dianggarkan berakhir sekitar hlm. 966). Akan disahkan apabila bahagian PDF terakhir dimuat naik.
 6. **Catatan daftar isi:** Dalam bab Nabi Musa, daftar isi buku menulis "Pasal Keenam Belas" dua kali (hlm. 666 dan 667); kemungkinan yang pertama sepatutnya "Pasal Kelima Belas". Akan disemak semasa Batch 12.
@@ -88,7 +89,7 @@ Setiap batch = satu sesi "teruskan". Setiap bab/bahagian = satu fail dalam `data
   - `data/13a-musa-1.js`
 - [x] **Batch 10 – Nabi Musa a.s. – Bahagian 2** (Pasal 2–6: mukmin keluarga Firaun, bala, laut terbelah, Firaun tenggelam, Bani Israel ke Syam, kaum Jabbar, sesat di padang, Sepuluh Perintah, permintaan melihat Allah) — hlm. 520–586 (67 hlm.)
   - `data/13b-musa-2.js`
-- [ ] **Batch 11 – Nabi Musa a.s. – Bahagian 3** (Pasal 7–10: anak lembu Samiri, lembu betina, Musa & Khidir, "Hadis al-Futun") — hlm. 587–642 (56 hlm.)
+- [x] **Batch 11 – Nabi Musa a.s. – Bahagian 3** (Pasal 7–10: anak lembu Samiri, lembu betina, Musa & Khidir, "Hadis al-Futun") — hlm. 587–642 (56 hlm.)
   - `data/13c-musa-3.js`
 - [ ] **Batch 12 – Nabi Musa a.s. – Bahagian 4 + Nabi Yusya' a.s.** (Pasal 11–17: Qubbatuz Zaman, Qarun, keutamaan & wafat Musa dan Harun; kenabian Yusya') — hlm. 643–688 (46 hlm.)
   - `data/13d-musa-4.js`, `data/14-yusya.js`
@@ -126,8 +127,9 @@ Setiap batch = satu sesi "teruskan". Setiap bab/bahagian = satu fail dalam `data
 | 8 | 10 Dis 2026 | `10b-ayub.js`, `10c-zulkifli.js`, `11-umat-dibinasakan.js` (Penduduk Rass dan kaum Yasin), `12-yunus.js`. Salasilah: Ayub (keturunan Aish), Haumal dan Bisyr. | OCR hlm. 424–464 jelas. Rujukan buku "Yasin: 13–19" (hlm. 445) dikekalkan seperti dicetak walaupun petikannya hingga ayat 29. Hadis "Kifl" (hlm. 437) diringkaskan tanpa perincian kerana Ibnu Katsir menilainya gharib dan tentang orang lain. Bab Zulkifli tiada lokasi. |
 | 9 | 10 Dis 2026 | `13a-musa-1.js` (kelahiran, Madyan, Lembah Thuwa, dakwah kepada Firaun, ahli sihir). Salasilah: Azir, Qahits, Imran, Musa dan Harun di bawah Lawi. | OCR hlm. 465–519 jelas. Rujukan ayat disenaraikan tepat seperti dalam buku (contoh Thaha 19–20 dan 21 berasingan). Perbandingan: kitab Taurat dirujuk kepada Al-Qashash: 43 (hlm. 439). |
 | 10 | 10 Dis 2026 | `13b-musa-2.js` (mukmin keluarga Firaun, bala, laut terbelah, Firaun tenggelam, Bani Israil ke Syam, sesat di padang, Sepuluh Perintah, permintaan melihat Allah SWT). Salasilah: Shafur (isteri Musa a.s.), Jarsyun dan Azar (anak Musa a.s., versi Ahli Kitab). Pembetulan pepijat: peta Leaflet di "Lokasi" dan "Peta Besar" kini menatal di bawah bar atas (z-index/isolation). | OCR hlm. 520–586 jelas. Hlm. 560 memuat angka Ahli Kitab "63 tahun" yang bercanggah dengan "426 tahun" (hlm. 549); hanya 426 digunakan. Sepuluh Perintah ditandakan sebagai versi Ahli Kitab. |
+| 11 | 10 Dis 2026 | `13c-musa-3.js` (Pasal 7–10: anak lembu Samiri, taubat dan 70 orang pilihan, lembu betina, Musa dan Khidir, "Kisah Ujian-ujian Berat" riwayat Ibnu Abbas). Tiada nod salasilah baharu. | OCR hlm. 587–642 jelas. Pasal 10 ("Kisah Ujian-ujian Berat") berakhir pada hlm. 642, sebelum Pasal 11. Rujukan Al-Fath: 28 (hlm. 592) dikekalkan seperti dicetak. |
 
-**Langkah seterusnya:** Batch 11 – Nabi Musa a.s. – Bahagian 3 (hlm. 587–642) memerlukan PDF bahagian yang bermula hlm. bercetak 587 (nama fail dijangka bermula 591).
+**Langkah seterusnya:** Batch 12 – Nabi Musa a.s. – Bahagian 4 + Nabi Yusya' a.s. (hlm. 643–688) memerlukan PDF bahagian yang bermula hlm. bercetak 643 (nama fail dijangka bermula 647).
 
 ## F. Struktur aplikasi
 
