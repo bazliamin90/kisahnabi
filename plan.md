@@ -24,6 +24,7 @@
    - Fail PDF bahagian 10 (`Kisah_Para_Nabi_524-590.pdf`): halaman PDF = halaman bercetak − 519 (hlm. 520 = PDF 1). Tiada halaman kosong dalam hlm. 520–586.
    - Fail PDF bahagian 11 (`Kisah_Para_Nabi_591-646.pdf`): halaman PDF = halaman bercetak − 586 (hlm. 587 = PDF 1). Tiada halaman kosong dalam hlm. 587–642.
    - Fail PDF bahagian 12 (`Kisah_Para_Nabi_647-692.pdf`): halaman PDF = halaman bercetak − 642 (hlm. 643 = PDF 1). Tiada halaman kosong dalam hlm. 643–688.
+   - Fail PDF bahagian 13 (`Kisah_Para_Nabi_693-744.pdf`): halaman PDF = halaman bercetak − 688 (hlm. 689 = PDF 1). Hlm. 722 kosong.
    - Offset untuk bahagian PDF seterusnya perlu disemak semula setiap kali.
 5. **Halaman akhir buku** belum diketahui (pasal terakhir bermula hlm. 960; dianggarkan berakhir sekitar hlm. 966). Akan disahkan apabila bahagian PDF terakhir dimuat naik.
 6. **Catatan daftar isi:** Dalam bab Nabi Musa, daftar isi buku menulis "Pasal Keenam Belas" dua kali (hlm. 666 dan 667); kemungkinan yang pertama sepatutnya "Pasal Kelima Belas". Akan disemak semasa Batch 12.
@@ -94,7 +95,7 @@ Setiap batch = satu sesi "teruskan". Setiap bab/bahagian = satu fail dalam `data
   - `data/13c-musa-3.js`
 - [x] **Batch 12 – Nabi Musa a.s. – Bahagian 4 + Nabi Yusya' a.s.** (Pasal 11–17: Qubbatuz Zaman, Qarun, keutamaan & wafat Musa dan Harun; kenabian Yusya') — hlm. 643–688 (46 hlm.)
   - `data/13d-musa-4.js`, `data/14-yusya.js`
-- [ ] **Batch 13 – Nabi Khidir & Nabi Ilyas a.s. + Para Nabi Bani Israel Selepas Musa (Hizqil, Ilyasa', Samuel, Talut & Jalut)** — hlm. 689–740 (52 hlm.)
+- [x] **Batch 13 – Nabi Khidir & Nabi Ilyas a.s. + Para Nabi Bani Israel Selepas Musa (Hizqil, Ilyasa', Samuel, Talut & Jalut)** — hlm. 689–740 (52 hlm.)
   - `data/15-khidir-ilyas.js`, `data/16-nabi-bani-israel-selepas-musa.js`
 - [ ] **Batch 14 – Nabi Daud a.s. + Nabi Sulaiman a.s.** — hlm. 741–796 (56 hlm.)
   - `data/17-daud.js`, `data/18-sulaiman.js`
@@ -130,8 +131,9 @@ Setiap batch = satu sesi "teruskan". Setiap bab/bahagian = satu fail dalam `data
 | 10 | 10 Dis 2026 | `13b-musa-2.js` (mukmin keluarga Firaun, bala, laut terbelah, Firaun tenggelam, Bani Israil ke Syam, sesat di padang, Sepuluh Perintah, permintaan melihat Allah SWT). Salasilah: Shafur (isteri Musa a.s.), Jarsyun dan Azar (anak Musa a.s., versi Ahli Kitab). Pembetulan pepijat: peta Leaflet di "Lokasi" dan "Peta Besar" kini menatal di bawah bar atas (z-index/isolation). | OCR hlm. 520–586 jelas. Hlm. 560 memuat angka Ahli Kitab "63 tahun" yang bercanggah dengan "426 tahun" (hlm. 549); hanya 426 digunakan. Sepuluh Perintah ditandakan sebagai versi Ahli Kitab. |
 | 11 | 10 Dis 2026 | `13c-musa-3.js` (Pasal 7–10: anak lembu Samiri, taubat dan 70 orang pilihan, lembu betina, Musa dan Khidir, "Kisah Ujian-ujian Berat" riwayat Ibnu Abbas). Tiada nod salasilah baharu. | OCR hlm. 587–642 jelas. Pasal 10 ("Kisah Ujian-ujian Berat") berakhir pada hlm. 642, sebelum Pasal 11. Rujukan Al-Fath: 28 (hlm. 592) dikekalkan seperti dicetak. |
 | 12 | 10 Dis 2026 | `13d-musa-4.js` (hlm. 643–673: Qubbatuz Zaman, Qarun, keutamaan, haji, ciri-ciri dan wafat Musa serta Harun) dan `14-yusya.js` (hlm. 673–688: Pasal 17, dua belas kabilah, Bal'am, Ariha, matahari ditahan, Hiththah). Salasilah: Yashhub dan Qarun di bawah Qahits; Maryam saudara Musa dan suaminya Kalib; An-Nasa'i dan Yusya' di bawah Afrayim; anak-anak Harun dan Fanhash. | OCR hlm. 643–688 jelas. Julat musa-4 diubah kepada 643–673 kerana hadis wafat Musa berakhir di hlm. 673. Buku menamakan dua pasal "Keenam belas" (ciri-ciri dan wafat Musa) dan tiada "Kelima belas"; diikut seperti dicetak. Nasab Yusya' dicetak "bin An-Nasa'i bin Ifraim" dan "sepupu Hud" (Ahli Kitab); dikekalkan seperti dicetak. |
+| 13 | 10 Dis 2026 | `15-khidir-ilyas.js` (hlm. 689–721: nama, kenabian dan kewafatan Khidir; kisah Ilyas) dan `16-nabi-bani-israel-selepas-musa.js` (hlm. 723–740: Kalib, Hizqil, Ilyasa', Samuel, Talut dan Jalut). Salasilah: Yasin dan Ilyas di bawah Fanhash (satu pendapat); Talut di bawah Bunyamin (keturunan jauh). | OCR hlm. 689–740 jelas; hlm. 722 kosong, jadi julat bab Khidir & Ilyas diubah kepada 689–721. Buku mencetak "Ash-Shaffat: 127" untuk empat ayat berbeza (hlm. 721); disenaraikan sekali seperti dicetak. Kisah Daud bersambung dalam Batch 14. |
 
-**Langkah seterusnya:** Batch 13 – Nabi Khidir & Nabi Ilyas a.s. + Para Nabi Bani Israel Selepas Musa (hlm. 689–740) memerlukan PDF bahagian yang bermula hlm. bercetak 689 (nama fail dijangka bermula 693).
+**Langkah seterusnya:** Batch 14 – Nabi Daud a.s. + Nabi Sulaiman a.s. (hlm. 741–796) memerlukan PDF bahagian yang bermula hlm. bercetak 741 (nama fail dijangka bermula 745).
 
 ## F. Struktur aplikasi
 

@@ -5,7 +5,7 @@
  * Halaman = nombor halaman BERCETAK buku.
  */
 window.KPN_MANIFEST = {
-  versi: "Batch 12",
+  versi: "Batch 13",
   dikemaskini: "2026-12-10",
   bab: [
     { id: "adam", no: 1, tajuk: "Nabi Adam a.s.", arab: "آدم", jenis: "nabi", hlm: "31–110", batch: 1, warna: "#3f7d4e", ikon: "pokok", fail: "data/01-adam.js", siap: true },
@@ -28,8 +28,8 @@ window.KPN_MANIFEST = {
     { id: "musa-3", no: 13, tajuk: "Nabi Musa a.s. – Bahagian 3", arab: "موسى", jenis: "nabi", hlm: "587–642", batch: 11, warna: "#743030", ikon: "skrol", fail: "data/13c-musa-3.js", siap: true },
     { id: "musa-4", no: 13, tajuk: "Nabi Musa a.s. – Bahagian 4", arab: "موسى", jenis: "nabi", hlm: "643–673", batch: 12, warna: "#6a2c2c", ikon: "khemah", fail: "data/13d-musa-4.js", siap: true },
     { id: "yusya", no: 14, tajuk: "Nabi Yusya' a.s.", arab: "يوشع", jenis: "nabi", hlm: "673–688", batch: 12, warna: "#b07a1f", ikon: "matahari", fail: "data/14-yusya.js", siap: true },
-    { id: "khidir-ilyas", no: 15, tajuk: "Nabi Khidir & Nabi Ilyas a.s.", arab: "الخضر · إلياس", jenis: "nabi", hlm: "689–722", batch: 13, warna: "#2f7d5a", ikon: "perahu", fail: "data/15-khidir-ilyas.js", siap: false },
-    { id: "nabi-bani-israel-selepas-musa", no: 16, tajuk: "Para Nabi Bani Israel Selepas Musa", arab: "", jenis: "umum", hlm: "723–740", batch: 13, warna: "#6a5a2a", ikon: "skrol", fail: "data/16-nabi-bani-israel-selepas-musa.js", siap: false },
+    { id: "khidir-ilyas", no: 15, tajuk: "Nabi Khidir & Nabi Ilyas a.s.", arab: "الخضر · إلياس", jenis: "nabi", hlm: "689–721", batch: 13, warna: "#2f7d5a", ikon: "perahu", fail: "data/15-khidir-ilyas.js", siap: true },
+    { id: "nabi-bani-israel-selepas-musa", no: 16, tajuk: "Para Nabi Bani Israel Selepas Musa", arab: "", jenis: "umum", hlm: "723–740", batch: 13, warna: "#6a5a2a", ikon: "skrol", fail: "data/16-nabi-bani-israel-selepas-musa.js", siap: true },
     { id: "daud", no: 17, tajuk: "Nabi Daud a.s.", arab: "داود", jenis: "nabi", hlm: "741–760", batch: 14, warna: "#7a5c1e", ikon: "perisai", fail: "data/17-daud.js", siap: false },
     { id: "sulaiman", no: 18, tajuk: "Nabi Sulaiman a.s.", arab: "سليمان", jenis: "nabi", hlm: "761–796", batch: 14, warna: "#8a6d1f", ikon: "mahkota", fail: "data/18-sulaiman.js", siap: false },
     { id: "nabi-bani-israel-akhir", no: 19, tajuk: "Nabi-nabi Bani Israel (Sya'ya, Armia, Daniel, Uzair)", arab: "", jenis: "umum", hlm: "797–830", batch: 15, warna: "#5a5a6a", ikon: "runtuhan", fail: "data/19-nabi-bani-israel-akhir.js", siap: false },
