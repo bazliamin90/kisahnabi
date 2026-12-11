@@ -25,6 +25,10 @@
    - Fail PDF bahagian 11 (`Kisah_Para_Nabi_591-646.pdf`): halaman PDF = halaman bercetak − 586 (hlm. 587 = PDF 1). Tiada halaman kosong dalam hlm. 587–642.
    - Fail PDF bahagian 12 (`Kisah_Para_Nabi_647-692.pdf`): halaman PDF = halaman bercetak − 642 (hlm. 643 = PDF 1). Tiada halaman kosong dalam hlm. 643–688.
    - Fail PDF bahagian 13 (`Kisah_Para_Nabi_693-744.pdf`): halaman PDF = halaman bercetak − 688 (hlm. 689 = PDF 1). Hlm. 722 kosong.
+   - Fail PDF bahagian 14 (`Kisah_Para_Nabi_745-800.pdf`): halaman PDF = halaman bercetak − 740 (hlm. 741 = PDF 1). Hlm. 796 kosong.
+   - Fail PDF bahagian 15 (`Kisah_Para_Nabi_801-856.pdf`): halaman PDF = halaman bercetak − 796 (hlm. 797 = PDF 1). Hlm. 852 kosong.
+   - Fail PDF bahagian 16 (`Kisah_Para_Nabi_857-902.pdf`): halaman PDF = halaman bercetak − 852 (hlm. 853 = PDF 1). Tiada halaman kosong dalam 853–898.
+   - Fail PDF bahagian 17 (`Kisah_Para_Nabi_903-966.pdf`): halaman PDF = halaman bercetak − 898 (hlm. 899 = PDF 1). Buku tamat pada hlm. 962.
    - Offset untuk bahagian PDF seterusnya perlu disemak semula setiap kali.
 5. **Halaman akhir buku** belum diketahui (pasal terakhir bermula hlm. 960; dianggarkan berakhir sekitar hlm. 966). Akan disahkan apabila bahagian PDF terakhir dimuat naik.
 6. **Catatan daftar isi:** Dalam bab Nabi Musa, daftar isi buku menulis "Pasal Keenam Belas" dua kali (hlm. 666 dan 667); kemungkinan yang pertama sepatutnya "Pasal Kelima Belas". Akan disemak semasa Batch 12.
@@ -97,13 +101,13 @@ Setiap batch = satu sesi "teruskan". Setiap bab/bahagian = satu fail dalam `data
   - `data/13d-musa-4.js`, `data/14-yusya.js`
 - [x] **Batch 13 – Nabi Khidir & Nabi Ilyas a.s. + Para Nabi Bani Israel Selepas Musa (Hizqil, Ilyasa', Samuel, Talut & Jalut)** — hlm. 689–740 (52 hlm.)
   - `data/15-khidir-ilyas.js`, `data/16-nabi-bani-israel-selepas-musa.js`
-- [ ] **Batch 14 – Nabi Daud a.s. + Nabi Sulaiman a.s.** — hlm. 741–796 (56 hlm.)
+- [x] **Batch 14 – Nabi Daud a.s. + Nabi Sulaiman a.s.** — hlm. 741–796 (56 hlm.)
   - `data/17-daud.js`, `data/18-sulaiman.js`
-- [ ] **Batch 15 – Nabi-nabi Bani Israel (Sya'ya, Armia, Daniel, Uzair) + Nabi Zakaria a.s. & Nabi Yahya a.s.** — hlm. 797–852 (56 hlm.)
+- [x] **Batch 15 – Nabi-nabi Bani Israel (Sya'ya, Armia, Daniel, Uzair) + Nabi Zakaria a.s. & Nabi Yahya a.s.** — hlm. 797–852 (56 hlm.)
   - `data/19-nabi-bani-israel-akhir.js`, `data/20-zakaria-yahya.js`
-- [ ] **Batch 16 – Nabi Isa a.s. – Bahagian 1** (Pasal 1–3: Maryam binti Imran, kelahiran Isa, Allah Maha Suci daripada beranak) — hlm. 853–898 (46 hlm.)
+- [x] **Batch 16 – Nabi Isa a.s. – Bahagian 1** (Pasal 1–3: Maryam binti Imran, kelahiran Isa, Allah Maha Suci daripada beranak) — hlm. 853–898 (46 hlm.)
   - `data/21a-isa-1.js`
-- [ ] **Batch 17 – Nabi Isa a.s. – Bahagian 2** (Pasal 4–11: masa kecil & wahyu, empat kitab, mukjizat, hidangan, nasihat, diangkat ke langit, turun di akhir zaman, sifat & keutamaan, pengikut, Betlehem) — hlm. 899–±966 (±68 hlm.)
+- [x] **Batch 17 – Nabi Isa a.s. – Bahagian 2** (Pasal 4–11: masa kecil & wahyu, empat kitab, mukjizat, hidangan, nasihat, diangkat ke langit, turun di akhir zaman, sifat & keutamaan, pengikut, Betlehem) — hlm. 899–±966 (±68 hlm.)
   - `data/21b-isa-2.js`
 
 **Nota:** Jika sesuatu batch merentasi dua fail PDF, batch itu akan menunggu bahagian PDF seterusnya (atau dipecahkan semula — pelan ini akan dikemas kini).
@@ -132,8 +136,13 @@ Setiap batch = satu sesi "teruskan". Setiap bab/bahagian = satu fail dalam `data
 | 11 | 10 Dis 2026 | `13c-musa-3.js` (Pasal 7–10: anak lembu Samiri, taubat dan 70 orang pilihan, lembu betina, Musa dan Khidir, "Kisah Ujian-ujian Berat" riwayat Ibnu Abbas). Tiada nod salasilah baharu. | OCR hlm. 587–642 jelas. Pasal 10 ("Kisah Ujian-ujian Berat") berakhir pada hlm. 642, sebelum Pasal 11. Rujukan Al-Fath: 28 (hlm. 592) dikekalkan seperti dicetak. |
 | 12 | 10 Dis 2026 | `13d-musa-4.js` (hlm. 643–673: Qubbatuz Zaman, Qarun, keutamaan, haji, ciri-ciri dan wafat Musa serta Harun) dan `14-yusya.js` (hlm. 673–688: Pasal 17, dua belas kabilah, Bal'am, Ariha, matahari ditahan, Hiththah). Salasilah: Yashhub dan Qarun di bawah Qahits; Maryam saudara Musa dan suaminya Kalib; An-Nasa'i dan Yusya' di bawah Afrayim; anak-anak Harun dan Fanhash. | OCR hlm. 643–688 jelas. Julat musa-4 diubah kepada 643–673 kerana hadis wafat Musa berakhir di hlm. 673. Buku menamakan dua pasal "Keenam belas" (ciri-ciri dan wafat Musa) dan tiada "Kelima belas"; diikut seperti dicetak. Nasab Yusya' dicetak "bin An-Nasa'i bin Ifraim" dan "sepupu Hud" (Ahli Kitab); dikekalkan seperti dicetak. |
 | 13 | 10 Dis 2026 | `15-khidir-ilyas.js` (hlm. 689–721: nama, kenabian dan kewafatan Khidir; kisah Ilyas) dan `16-nabi-bani-israel-selepas-musa.js` (hlm. 723–740: Kalib, Hizqil, Ilyasa', Samuel, Talut dan Jalut). Salasilah: Yasin dan Ilyas di bawah Fanhash (satu pendapat); Talut di bawah Bunyamin (keturunan jauh). | OCR hlm. 689–740 jelas; hlm. 722 kosong, jadi julat bab Khidir & Ilyas diubah kepada 689–721. Buku mencetak "Ash-Shaffat: 127" untuk empat ayat berbeza (hlm. 721); disenaraikan sekali seperti dicetak. Kisah Daud bersambung dalam Batch 14. |
+| 14 | 11 Dis 2026 | data/17-daud.js (hlm. 741–760), data/18-sulaiman.js (hlm. 761–795; hlm. 796 kosong, julat manifest ditukar dari 761–796). Usia Daud 77 tahun menurut Ahli Kitab ditolak Ibnu Katsir (hadis: 100 tahun). Nota editor (hlm. 755): riwayat 100 isteri Daud / 1,000 isteri Sulaiman ialah Israiliyyat yang ditolak. Ayat "Shad: 25" dicetak dalam bab Sulaiman (hlm. 791) walaupun lafaznya sama dengan Shad: 40; dikekalkan seperti dicetak. Ayat OCR hlm. 741 "Thalut menyerahkan kekuasaan kepada Jalut" kelihatan salah cetak; tidak dipetik. Salasilah: daud (bawah yahuza, keturunan jauh), sulaiman, balqis (satu pendapat), rahabam. |
+| 15 | 11 Dis 2026 | data/19-nabi-bani-israel-akhir.js (hlm. 797–830), data/20-zakaria-yahya.js (hlm. 831–851; hlm. 852 kosong, julat manifest ditukar dari 831–852). Ayat dikekalkan seperti dicetak walaupun nampak tersilap: "Ali Imran: 28" (hlm. 835, doa Zakaria, lafaznya ayat 38) dan "Ali Imran: 38" (hlm. 840, lafaznya ayat 39). Hlm. 850 tercetak "Esya' adalah istri Yahya" (kemungkinan salah cetak); tidak dipetik. Hlm. 850 juga menyebut kisah Bukhtanasar selepas Al-Masih (Atha' & Al-Hasan), bercanggah dengan hlm. 813; tidak dimasukkan. Salasilah: armia (bawah lawi), uzair (bawah fanhash), zakaria (bawah sulaiman, keturunan jauh), esya', yahya. |
+| 16 | 11 Dis 2026 | data/21a-isa-1.js (hlm. 853–898). Salasilah: imran-maryam (bawah rahabam, keturunan jauh menurut Ibnu Asakir), hannah, maryam, harun-saudara-maryam, isa. Pepijat jadual dibaiki dalam js/app.js: baris "Akan datang" tidak lagi muncul bagi nabi berbilang bahagian yang bahagian pertamanya sudah siap (contoh Musa). Hlm. 855 tercetak "Nabi Zakariya ... adalah istri saudari Maryam" (maksudnya suami); ditulis sebagai suami. |
+| 17 | 11 Dis 2026 | data/21b-isa-2.js (hlm. 899–962, penutup buku; manifest ditukar dari 899–±966). Perbandingan Isa dikekalkan dalam isa-1 dan dikemas kini dengan mukjizat Bahagian 2. Injil: malam 18 Ramadan (riwayat Abu Zur'ah, hlm. 906), manakala Tafsir Ibnu Katsir menyebut 12 Ramadan; kedua-duanya dicatat. Semua 17 batch siap. |
+| 17b | 11 Dis 2026 | Permintaan pengguna: kredit "Diringkaskan oleh Bazli Aminuddin" di laman utama (hero), halaman Tentang Kitab dan kaki halaman; pautan buku asal (Google Drive, PDF) sebagai butang di laman utama dan Tentang Kitab, serta dalam kaki halaman. Pemalar PAUTAN_BUKU dalam js/app.js. Cache sw.js dinaikkan ke kpn-v2. |
 
-**Langkah seterusnya:** Batch 14 – Nabi Daud a.s. + Nabi Sulaiman a.s. (hlm. 741–796) memerlukan PDF bahagian yang bermula hlm. bercetak 741 (nama fail dijangka bermula 745).
+**Langkah seterusnya:** Semua bab buku telah siap (Batch 1–17). Cadangan seterusnya hanyalah semakan keseluruhan atau penambahbaikan reka bentuk jika diminta.
 
 ## F. Struktur aplikasi
 

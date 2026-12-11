@@ -5,6 +5,7 @@
 (function () {
   'use strict';
 
+  var PAUTAN_BUKU = 'https://drive.google.com/file/d/1qGwRCHnjw-ROOX7dreGyHMZ8xOeMT7vm/view?usp=sharing'; // buku asal (PDF)
   var MANIFEST = window.KPN_MANIFEST || { bab: [] };
   var IKON = window.KPN_IKON || {};
   var BAB = {};               // data bab yang telah dimuatkan, ikut id
@@ -175,6 +176,8 @@
       '<div class="arab-besar" lang="ar">قصص الأنبياء</div>' +
       '<h1>Kisah Para Nabi</h1>' +
       '<p>Nota ulang kaji interaktif berdasarkan kitab <i>Kisah Para Nabi</i> karya Ibnu Katsir, daripada Nabi Adam a.s. hingga Nabi Isa a.s. Setiap isi disertakan nombor halaman bercetak untuk semakan.</p>' +
+      '<p class="hero-kredit">Diringkaskan oleh <b>Bazli Aminuddin</b></p>' +
+      '<p class="hero-pautan"><a class="btn btn-buku" href="' + PAUTAN_BUKU + '" target="_blank" rel="noopener">📖 Baca buku asal (PDF)</a></p>' +
       '<div class="kemajuan"><span>Kemajuan: <b>' + jumDibaca + '</b> / ' + semua.length + ' bab dibaca</span><span class="bar"><i style="width:' + peratus + '%"></i></span></div>' +
       landskap() + '</section>';
 
@@ -571,12 +574,13 @@
     MANIFEST.bab.forEach(function (m) {
       if (m.jenis !== 'nabi') return;
       var d = BAB[m.id];
+      var asas = m.tajuk.replace(/ – Bahagian \d+$/, '');
       if (d && d.perbandingan) {
+        dilihat[asas] = true;
         var p = d.perbandingan;
         baris += '<tr style="--c:' + m.warna + '"><td><a href="#/bab/' + m.id + '">' + esc(m.tajuk) + '</a></td><td>' + esc(p.kaum) + '</td><td>' + esc(p.tempat) + '</td><td>' + esc(p.mukjizat) + '</td><td>' + esc(p.kitab) + '</td><td>' + hlm(p.h) + '</td></tr>';
       } else {
-        var asas = m.tajuk.replace(/ – Bahagian \d+$/, '');
-        if (dilihat[asas]) return; dilihat[asas] = true;
+        if (d || dilihat[asas]) return; dilihat[asas] = true;
         baris += '<tr class="belum" style="--c:' + m.warna + '"><td>' + esc(asas) + '</td><td colspan="5">Akan datang (Batch ' + m.batch + ')</td></tr>';
       }
     });
@@ -664,6 +668,8 @@
   function paparTentang(main) {
     main.innerHTML = '<section class="seksyen kad tentang"><h2>Tentang Kitab</h2>' +
       '<p><b>Kisah Para Nabi</b> (<i lang="ar">قصص الأنبياء</i>, <i>Qasasul Anbiya\'</i>) karya Imam Ibnu Katsir. Aplikasi ini berdasarkan edisi terjemahan Indonesia "Versi Tahqiq" oleh Prof. Dr. Abdul Hayy Al-Farmawi (Ummul Qura, 2013), yang meliputi <b>31 nabi daripada Adam hingga Isa</b>.</p>' +
+      '<p class="btn-baris"><a class="btn utama" style="--c:#2a6a6a" href="' + PAUTAN_BUKU + '" target="_blank" rel="noopener">📖 Baca atau muat turun buku asal (PDF, Google Drive)</a></p>' +
+      '<h3>Ringkasan ini</h3><p>Ringkasan, peta minda, kuiz dan kad imbas dalam aplikasi ini diringkaskan dan disusun oleh <b>Bazli Aminuddin</b> dalam bahasa Melayu, berpandukan halaman bercetak buku tersebut.</p>' +
       '<h3>Penulis</h3><p>Nama penuh beliau ialah Ismail bin Umar Al-Qurasyi bin Katsir, Imaduddin Abul Fida\'. Beliau berasal dari Basrah, kemudian menetap di Damsyik, dan bermazhab Syafi\'i. Beliau terkenal dengan hafalan yang kuat serta merupakan tokoh terkemuka dalam bidang sejarah, hadis dan tafsir. Antara karya beliau ialah <i>Al-Bidayah wan Nihayah</i> dan <i>Tafsir Al-Quran</i>. Beliau wafat pada bulan Syaaban 774 H. ' + hlm('xxvi–xxvii') + '</p>' +
       '<h3>Ciri kitab</h3><ul class="senarai-isi">' +
       '<li>Bermula dengan kisah Nabi Adam a.s. dan berakhir dengan Nabi Isa a.s. Kisah Nabi Muhammad s.a.w. ditulis oleh Ibnu Katsir dalam kitab yang berasingan. ' + hlm('xxiv, xxvii') + '</li>' +

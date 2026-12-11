@@ -5,7 +5,7 @@
  * Halaman = nombor halaman BERCETAK buku.
  */
 window.KPN_MANIFEST = {
-  versi: "Batch 13",
+  versi: "Batch 17",
   dikemaskini: "2026-12-10",
   bab: [
     { id: "adam", no: 1, tajuk: "Nabi Adam a.s.", arab: "آدم", jenis: "nabi", hlm: "31–110", batch: 1, warna: "#3f7d4e", ikon: "pokok", fail: "data/01-adam.js", siap: true },
@@ -30,11 +30,11 @@ window.KPN_MANIFEST = {
     { id: "yusya", no: 14, tajuk: "Nabi Yusya' a.s.", arab: "يوشع", jenis: "nabi", hlm: "673–688", batch: 12, warna: "#b07a1f", ikon: "matahari", fail: "data/14-yusya.js", siap: true },
     { id: "khidir-ilyas", no: 15, tajuk: "Nabi Khidir & Nabi Ilyas a.s.", arab: "الخضر · إلياس", jenis: "nabi", hlm: "689–721", batch: 13, warna: "#2f7d5a", ikon: "perahu", fail: "data/15-khidir-ilyas.js", siap: true },
     { id: "nabi-bani-israel-selepas-musa", no: 16, tajuk: "Para Nabi Bani Israel Selepas Musa", arab: "", jenis: "umum", hlm: "723–740", batch: 13, warna: "#6a5a2a", ikon: "skrol", fail: "data/16-nabi-bani-israel-selepas-musa.js", siap: true },
-    { id: "daud", no: 17, tajuk: "Nabi Daud a.s.", arab: "داود", jenis: "nabi", hlm: "741–760", batch: 14, warna: "#7a5c1e", ikon: "perisai", fail: "data/17-daud.js", siap: false },
-    { id: "sulaiman", no: 18, tajuk: "Nabi Sulaiman a.s.", arab: "سليمان", jenis: "nabi", hlm: "761–796", batch: 14, warna: "#8a6d1f", ikon: "mahkota", fail: "data/18-sulaiman.js", siap: false },
-    { id: "nabi-bani-israel-akhir", no: 19, tajuk: "Nabi-nabi Bani Israel (Sya'ya, Armia, Daniel, Uzair)", arab: "", jenis: "umum", hlm: "797–830", batch: 15, warna: "#5a5a6a", ikon: "runtuhan", fail: "data/19-nabi-bani-israel-akhir.js", siap: false },
-    { id: "zakaria-yahya", no: 20, tajuk: "Nabi Zakaria & Nabi Yahya a.s.", arab: "زكريا · يحيى", jenis: "nabi", hlm: "831–852", batch: 15, warna: "#3a6a8a", ikon: "mihrab", fail: "data/20-zakaria-yahya.js", siap: false },
-    { id: "isa-1", no: 21, tajuk: "Nabi Isa a.s. – Bahagian 1", arab: "عيسى", jenis: "nabi", hlm: "853–898", batch: 16, warna: "#2a6a6a", ikon: "kurma", fail: "data/21a-isa-1.js", siap: false },
-    { id: "isa-2", no: 21, tajuk: "Nabi Isa a.s. – Bahagian 2", arab: "عيسى", jenis: "nabi", hlm: "899–±966", batch: 17, warna: "#245e5e", ikon: "bintang", fail: "data/21b-isa-2.js", siap: false }
+    { id: "daud", no: 17, tajuk: "Nabi Daud a.s.", arab: "داود", jenis: "nabi", hlm: "741–760", batch: 14, warna: "#7a5c1e", ikon: "perisai", fail: "data/17-daud.js", siap: true },
+    { id: "sulaiman", no: 18, tajuk: "Nabi Sulaiman a.s.", arab: "سليمان", jenis: "nabi", hlm: "761–795", batch: 14, warna: "#8a6d1f", ikon: "mahkota", fail: "data/18-sulaiman.js", siap: true },
+    { id: "nabi-bani-israel-akhir", no: 19, tajuk: "Nabi-nabi Bani Israel (Sya'ya, Armia, Daniel, Uzair)", arab: "", jenis: "umum", hlm: "797–830", batch: 15, warna: "#5a5a6a", ikon: "runtuhan", fail: "data/19-nabi-bani-israel-akhir.js", siap: true },
+    { id: "zakaria-yahya", no: 20, tajuk: "Nabi Zakaria & Nabi Yahya a.s.", arab: "زكريا · يحيى", jenis: "nabi", hlm: "831–851", batch: 15, warna: "#3a6a8a", ikon: "mihrab", fail: "data/20-zakaria-yahya.js", siap: true },
+    { id: "isa-1", no: 21, tajuk: "Nabi Isa a.s. – Bahagian 1", arab: "عيسى", jenis: "nabi", hlm: "853–898", batch: 16, warna: "#2a6a6a", ikon: "kurma", fail: "data/21a-isa-1.js", siap: true },
+    { id: "isa-2", no: 21, tajuk: "Nabi Isa a.s. – Bahagian 2", arab: "عيسى", jenis: "nabi", hlm: "899–962", batch: 17, warna: "#245e5e", ikon: "bintang", fail: "data/21b-isa-2.js", siap: true }
   ]
 };
