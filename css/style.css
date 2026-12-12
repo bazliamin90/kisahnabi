@@ -378,18 +378,22 @@ mark { background: #ffe08a; color: inherit; padding: 0 2px; }
 
 /* ---------- Simpanan Saya / penanda (Batch 18) ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.senarai-isi li.ada-tanda { padding-right: 52px; min-height: 52px; }
-.gm-bab li.ada-tanda { padding-right: 52px; }
+.senarai-isi li.ada-tanda { padding-right: 70px; min-height: 60px; }
+.gm-bab li.ada-tanda { padding-right: 70px; }
 .btn-tanda {
-  position: absolute; right: 0; top: 2px; width: 44px; height: 44px; padding: 0; cursor: pointer;
-  display: grid; place-items: center; background: transparent; border: 2px solid transparent; color: var(--teks2);
+  position: absolute; right: 0; top: 4px; width: 62px; min-height: 48px; padding: 4px 2px; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: var(--kad); border: 2px solid var(--sempadan); color: var(--c, var(--utama));
+  box-shadow: 2px 2px 0 var(--bayang-piksel); font-family: var(--piksel); font-size: .68rem; font-weight: 700; line-height: 1;
 }
-.btn-tanda svg { width: 24px; height: 24px; }
-.btn-tanda:hover { background: var(--bg2); border-color: var(--garis); }
+.btn-tanda svg { width: 22px; height: 22px; }
+.btn-tanda span { color: var(--teks); }
+.btn-tanda:hover { background: var(--bg2); }
 .btn-tanda:focus-visible { outline: 3px solid var(--utama); outline-offset: 1px; }
-.btn-tanda.on { color: var(--c, var(--utama)); }
-.btn-tanda:active { transform: translate(1px, 1px); }
-.gm-bab li.ada-tanda .btn-tanda { top: -6px; }
+.btn-tanda.on { background: var(--c, var(--utama)); color: #fff; }
+.btn-tanda.on span { color: #fff; }
+.btn-tanda:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--bayang-piksel); }
+.gm-bab li.ada-tanda .btn-tanda { top: -4px; }
 .btn-tanda-bab svg, .btn-tanda-kad svg, .simp-kepala .btn svg { width: 18px; height: 18px; flex: 0 0 18px; }
 .bab-hero .btn-tanda-bab.on { background: #fff; color: var(--c); }
 .btn-tanda-kad.on { background: color-mix(in srgb, var(--c, var(--utama)) 16%, var(--kad)); color: var(--c, var(--utama)); }

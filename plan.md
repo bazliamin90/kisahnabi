@@ -65,6 +65,7 @@
 | 16 | Kisah Para Nabi Bani Israel Selepas Musa: Hizqil; Ilyasa' a.s.; keadaan Bani Israel selepas Yusya'; Samuel, Talut & Jalut | Bab umum | 723–740 | 18 |
 | 17 | Kisah Nabi Daud a.s. | Nabi | 741–760 | 20 |
 | 18 | Kisah Nabi Sulaiman a.s. (Hudhud, Ratu Balqis, jin, angin; wafat) | Nabi | 761–796 | 36 |
+| 18b | 12 Dis 2026 | Maklum balas pengguna (ikon penanda tidak kelihatan): butang penanda kini berlabel "Simpan"/"Disimpan" dengan bingkai pixel; versi fail (?v=18) pada CSS/JS/data, sw.js mengesahkan semula fail dengan pelayan (cache no-cache) dan memuat semula sekali apabila versi baharu mengambil alih. Cache kpn-v4. |
 | 19 | Nabi-nabi Bani Israel (selepas Daud & Sulaiman, sebelum Zakaria & Yahya): Sya'ya bin Amshia; Armia (Yeremia); runtuhnya Baitul Maqdis & Bukhtanasar; Daniel; pemakmuran semula Baitul Maqdis; Uzair | Bab umum | 797–830 | 34 |
 | 20 | Kisah Nabi Zakaria a.s. dan Nabi Yahya a.s. | Nabi | 831–852 | 22 |
 | 21 | Kisah Nabi Isa a.s. (Pasal 1–11: Maryam, kelahiran Isa, mukjizat, hidangan, diangkat ke langit, turun di akhir zaman, para pengikut, Betlehem) | Nabi | 853–±966 | ±114 |

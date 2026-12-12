@@ -2,7 +2,7 @@
    Fail tempatan: rangkaian dahulu, simpanan (cache) jika luar talian,
    supaya kandungan batch baharu sentiasa dimuatkan apabila ada internet.
    Fon & peta dari luar: simpanan dahulu. */
-var SIMPANAN = 'kpn-v3';
+var SIMPANAN = 'kpn-v4';
 var ASAS = ['./', './index.html', './css/style.css', './js/app.js', './js/icons.js', './js/pasang.js',
   './data/manifest.js', './img/favicon.svg', './img/corak.svg', './manifest.webmanifest'];
 
@@ -19,7 +19,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin === location.origin) {
-    e.respondWith(fetch(req).then(function (res) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(function (res) {
       if (res && res.ok) { var salin = res.clone(); caches.open(SIMPANAN).then(function (c) { c.put(req, salin); }); }
       return res;
     }).catch(function () {

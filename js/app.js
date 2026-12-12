@@ -40,7 +40,7 @@
   function muatSkrip(src) {
     return new Promise(function (ok) {
       var s = document.createElement('script');
-      s.src = src; s.async = false;
+      s.src = src + (src.indexOf('?') < 0 ? '?v=' + encodeURIComponent(MANIFEST.versi || '') : ''); s.async = false;
       s.onload = function () { ok(true); };
       s.onerror = function () { ok(false); };
       document.body.appendChild(s);
@@ -747,7 +747,7 @@
   }
   function btnTanda(k) {
     var ada = !!penanda[k];
-    return '<button type="button" class="btn-tanda' + (ada ? ' on' : '') + '" data-tk="' + esc(k) + '" aria-pressed="' + ada + '" aria-label="' + esc(labelTanda(k, ada)) + '" title="' + (ada ? 'Buang simpanan' : 'Simpan') + '">' + ikon(ada ? 'penanda' : 'penanda0') + '</button>';
+    return '<button type="button" class="btn-tanda' + (ada ? ' on' : '') + '" data-tk="' + esc(k) + '" aria-pressed="' + ada + '" aria-label="' + esc(labelTanda(k, ada)) + '" title="' + (ada ? 'Buang simpanan' : 'Simpan') + '">' + ikon(ada ? 'penanda' : 'penanda0') + '<span>' + (ada ? 'Disimpan' : 'Simpan') + '</span></button>';
   }
   function notaSaya(k) {
     var n = penanda[k] && penanda[k].nota;
@@ -764,7 +764,7 @@
     $$('[data-tk="' + selK(k) + '"]').forEach(function (el) {
       el.classList.toggle('on', ada);
       el.setAttribute('aria-pressed', ada ? 'true' : 'false');
-      if (el.classList.contains('btn-tanda')) { el.innerHTML = ikon(ada ? 'penanda' : 'penanda0'); el.setAttribute('aria-label', labelTanda(k, ada)); el.title = ada ? 'Buang simpanan' : 'Simpan'; }
+      if (el.classList.contains('btn-tanda')) { el.innerHTML = ikon(ada ? 'penanda' : 'penanda0') + '<span>' + (ada ? 'Disimpan' : 'Simpan') + '</span>'; el.setAttribute('aria-label', labelTanda(k, ada)); el.title = ada ? 'Buang simpanan' : 'Simpan'; }
       else teksBtnBesar(el, ada);
     });
     $$('.nota-saya[data-nk="' + selK(k) + '"]').forEach(function (p) {

@@ -17,7 +17,12 @@
 
   /* ---------- Pekerja servis (luar talian) ---------- */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { }); });
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function (r) { r.update(); }).catch(function () { }); });
+    // Apabila versi baharu aplikasi mengambil alih, muat semula sekali supaya fail baharu digunakan
+    var adaPengawal = !!navigator.serviceWorker.controller, dimuatSemula = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!adaPengawal || dimuatSemula) return; dimuatSemula = true; location.reload();
+    });
   }
 
   /* ---------- Pasang ke peranti ---------- */
