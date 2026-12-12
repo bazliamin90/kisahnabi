@@ -75,7 +75,7 @@
   function bersihPeta() { petaAktif.forEach(function (m) { try { m.remove(); } catch (e) { } }); petaAktif = []; }
 
   function papar() {
-    bersihPeta(); segarHalaman = null; calonTanda = {};
+    bersihPeta(); segarHalaman = null; calonTanda = {}; babAktif = null;
     var r = laluan(); var b = r.bahagian; var main = $('#utama');
     $('#nav').classList.remove('buka'); $('#btn-menu').setAttribute('aria-expanded', 'false');
     var navKey = '#/' + (b[0] && b[0] !== 'bab' ? b[0] : '');
@@ -182,6 +182,7 @@
       '<div class="kemajuan"><span>Kemajuan: <b>' + jumDibaca + '</b> / ' + semua.length + ' bab dibaca</span><span class="bar"><i style="width:' + peratus + '%"></i></span></div>' +
       landskap() + '</section>';
 
+    h += kadSambung();
     h += '<nav class="pantas" aria-label="Pautan pantas">' +
       '<a class="kad" href="#/salasilah"><span class="i">' + ikon('pokok') + '</span>Salasilah</a>' +
       '<a class="kad" href="#/peta"><span class="i">' + ikon('khemah') + '</span>Peta Besar</a>' +
@@ -333,7 +334,17 @@
     kadImbas($('#kad-bab'), kadBab, { mula: mulaKad });
     var sasar = q && q.k ? $('[data-k="' + selK(q.k) + '"]', main) : null;
     if (sasar) sorot(sasar);
-    else if (q && q.s) { var t = $('#s-' + q.s); if (t) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); }
+    else if (q && q.s) {
+      var t = $('#s-' + q.s);
+      if (t) setTimeout(function () {
+        if (q.y != null && q.y !== '') {
+          var ke = function () { window.scrollTo({ top: window.scrollY + t.getBoundingClientRect().top - hadBaca() + (+q.y || 0), behavior: 'instant' }); };
+          ke(); setTimeout(ke, 250); // ulang sekali selepas bar "Bahagian" muncul
+        }
+        else t.scrollIntoView({ block: 'start' });
+      }, 60);
+    }
+    babAktif = id; setTimeout(rakamBacaan, 900);
   }
 
   /* ---------------- Peta minda (SVG) ---------------- */
@@ -703,9 +714,45 @@
       '<p class="muted">Versi data: ' + esc(MANIFEST.versi) + ' (' + esc(MANIFEST.dikemaskini) + ').</p>' +
       '<div class="btn-baris"><button class="btn" id="btn-reset">Padam kemajuan bacaan & skor</button></div></section>';
     $('#btn-reset').addEventListener('click', function () {
-      dibaca = {}; skor = {}; simpan('kpn-dibaca', dibaca); simpan('kpn-skor', skor);
+      dibaca = {}; skor = {}; terakhir = null; simpan('kpn-dibaca', dibaca); simpan('kpn-skor', skor); try { localStorage.removeItem('kpn-terakhir'); } catch (e) { }
       this.textContent = '✓ Kemajuan telah dipadam'; this.disabled = true;
     });
+  }
+
+  /* ---------------- Sambung bacaan (bacaan terakhir) ----------------
+   * localStorage 'kpn-terakhir' = { bab, s (bahagian), label, y (piksel dari atas bahagian), masa } */
+  var terakhir = ambil('kpn-terakhir', null);
+  var babAktif = null, rakamTm;
+  function hadBaca() { return ((($('.topbar') || {}).offsetHeight) || 59) + 80; }
+  function rakamBacaan() {
+    if (!babAktif || !$('#tab-bab') || !BAB[babAktif]) return;
+    var had = hadBaca(), sek = '', el = null;
+    $$('#tab-bab a').forEach(function (a) {
+      var s = $('#s-' + a.getAttribute('data-ke'));
+      if (s && s.offsetHeight && s.getBoundingClientRect().top <= had) { sek = a.getAttribute('data-ke'); el = s; }
+    });
+    var a = sek ? $('#tab-bab a[data-ke="' + sek + '"]') : null;
+    terakhir = { bab: babAktif, s: sek, label: a ? a.textContent : '', y: el ? Math.max(0, Math.round(had - el.getBoundingClientRect().top)) : 0, masa: Date.now() };
+    simpan('kpn-terakhir', terakhir);
+  }
+  window.addEventListener('scroll', function () { clearTimeout(rakamTm); rakamTm = setTimeout(rakamBacaan, 400); }, { passive: true });
+  window.addEventListener('pagehide', rakamBacaan);
+  function masaLalu(t) {
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 2) return 'baru tadi';
+    if (m < 60) return m + ' minit lalu';
+    var j = Math.round(m / 60); if (j < 24) return j + ' jam lalu';
+    var h = Math.round(j / 24); return h === 1 ? 'semalam' : h + ' hari lalu';
+  }
+  function kadSambung() {
+    var t = terakhir, m = t && meta(t.bab);
+    if (!m || !BAB[t.bab]) return '';
+    var href = '#/bab/' + t.bab + (t.s ? '?s=' + t.s + '&y=' + (t.y || 0) : '');
+    return '<a class="kad sambung" id="kad-sambung" href="' + href + '" style="--c:' + esc(m.warna) + '">' +
+      '<span class="i">' + ikon(m.ikon) + '</span>' +
+      '<span class="sambung-teks"><small>Sambung bacaan</small><b>' + esc(m.tajuk) + '</b>' +
+      '<span class="sambung-meta">' + (t.label ? 'Bahagian: ' + esc(t.label) : 'Permulaan bab') + ' · ' + masaLalu(t.masa) + '</span></span>' +
+      '<span class="sambung-anak" aria-hidden="true">▶</span></a>';
   }
 
   /* ---------------- Simpanan Saya (penanda) ----------------

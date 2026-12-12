@@ -456,3 +456,15 @@ mark { background: #ffe08a; color: inherit; padding: 0 2px; }
 .simp-ulang-atas h2 { margin: 0; font-size: 1.05rem; }
 .kad-bab-label { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0 8px; font-family: var(--piksel); font-weight: 600; color: var(--c); }
 .kad-bab-label .i svg { width: 20px; height: 20px; display: block; }
+
+/* ---------- Sambung bacaan (Batch 18c) ---------- */
+.sambung { display: flex; align-items: center; gap: 12px; margin: 20px 0 0; padding: 12px 14px; text-decoration: none; color: var(--teks); border-left: 8px solid var(--c); }
+.sambung:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--bayang-piksel); }
+.sambung .i { width: 46px; height: 46px; flex: 0 0 46px; display: grid; place-items: center; background: var(--c); color: #fff; border: 2px solid var(--sempadan); }
+.sambung .i svg { width: 30px; height: 30px; }
+.sambung-teks { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.sambung-teks small { font-family: var(--piksel); font-weight: 700; font-size: .78rem; color: var(--c); text-transform: uppercase; letter-spacing: .5px; }
+.sambung-teks b { font-family: var(--piksel); font-size: 1.05rem; }
+.sambung-meta { font-size: .88rem; color: var(--teks2); }
+.sambung-anak { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; background: var(--c); color: #fff; border: 2px solid var(--sempadan); box-shadow: 2px 2px 0 var(--bayang-piksel); font-size: 1rem; }
+[data-tema="gelap"] .sambung-teks small { color: color-mix(in srgb, var(--c) 45%, #fff); }
