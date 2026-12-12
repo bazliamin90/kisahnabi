@@ -2,7 +2,7 @@
    Fail tempatan: rangkaian dahulu, simpanan (cache) jika luar talian,
    supaya kandungan batch baharu sentiasa dimuatkan apabila ada internet.
    Fon & peta dari luar: simpanan dahulu. */
-var SIMPANAN = 'kpn-v2';
+var SIMPANAN = 'kpn-v3';
 var ASAS = ['./', './index.html', './css/style.css', './js/app.js', './js/icons.js', './js/pasang.js',
   './data/manifest.js', './img/favicon.svg', './img/corak.svg', './manifest.webmanifest'];
 

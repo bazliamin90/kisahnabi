@@ -347,7 +347,8 @@ mark { background: #ffe08a; color: inherit; padding: 0 2px; }
   .kad-imbas .dalam, .kuiz-bar i { transition: none; }
 }
 @media print {
-  .topbar, .tab-bab, .tab-lekat, .btn-atas, .footer, .btn { display: none !important; }
+  .topbar, .tab-bab, .tab-lekat, .btn-atas, .footer, .btn, .btn-tanda, .toast, .cip-baris, #simp-cari { display: none !important; }
+  .ada-tanda { padding-right: 0 !important; }
   body { background: #fff; }
 }
 [data-tema="gelap"] .hlm { color: color-mix(in srgb, var(--c) 45%, #fff); }
@@ -374,3 +375,80 @@ mark { background: #ffe08a; color: inherit; padding: 0 2px; }
 .dialog ol, .dialog ul { padding-left: 1.3em; }
 .dialog li { margin: 6px 0; }
 @media (max-width: 380px) { .topbar-actions { gap: 4px; } }
+
+/* ---------- Simpanan Saya / penanda (Batch 18) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.senarai-isi li.ada-tanda { padding-right: 52px; min-height: 52px; }
+.gm-bab li.ada-tanda { padding-right: 52px; }
+.btn-tanda {
+  position: absolute; right: 0; top: 2px; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  display: grid; place-items: center; background: transparent; border: 2px solid transparent; color: var(--teks2);
+}
+.btn-tanda svg { width: 24px; height: 24px; }
+.btn-tanda:hover { background: var(--bg2); border-color: var(--garis); }
+.btn-tanda:focus-visible { outline: 3px solid var(--utama); outline-offset: 1px; }
+.btn-tanda.on { color: var(--c, var(--utama)); }
+.btn-tanda:active { transform: translate(1px, 1px); }
+.gm-bab li.ada-tanda .btn-tanda { top: -6px; }
+.btn-tanda-bab svg, .btn-tanda-kad svg, .simp-kepala .btn svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.bab-hero .btn-tanda-bab.on { background: #fff; color: var(--c); }
+.btn-tanda-kad.on { background: color-mix(in srgb, var(--c, var(--utama)) 16%, var(--kad)); color: var(--c, var(--utama)); }
+.nota-saya { margin: 6px 0 0; padding: 6px 10px; font-size: .92rem; background: color-mix(in srgb, #e8b84a 22%, var(--kad)); border-left: 4px solid #d59a1c; }
+.nota-saya[hidden] { display: none; }
+.sorot { animation: sorot 2.6s steps(6) 1; }
+@keyframes sorot {
+  0%, 60% { background: color-mix(in srgb, var(--c, var(--utama)) 22%, transparent); box-shadow: 0 0 0 3px var(--c, var(--utama)); }
+  100% { background: transparent; box-shadow: 0 0 0 0 transparent; }
+}
+.kad-imbas.sorot .muka { box-shadow: 0 0 0 4px var(--c, var(--utama)); }
+.gm-reben { display: inline-block; width: 18px; height: 18px; margin-left: 6px; vertical-align: -2px; color: var(--c); }
+.gm-reben svg { width: 18px; height: 18px; }
+.pantas a.pantas-penuh { grid-column: 1 / -1; }
+.pantas a.pantas-penuh small { margin-left: auto; font-family: var(--font); font-weight: 600; font-size: .8rem; color: var(--teks2); }
+.toast {
+  position: fixed; left: 12px; right: 76px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 900;
+  max-width: 480px; margin: 0 auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 8px 10px 8px 14px; background: #1f2433; color: #fff; border: var(--px) solid var(--sempadan);
+  box-shadow: 4px 4px 0 var(--bayang-piksel); font-weight: 600;
+}
+.toast[hidden] { display: none; }
+.toast-teks { flex: 1 1 auto; font-family: var(--piksel); }
+.toast-btn { min-height: 44px; min-width: 56px; padding: 6px 12px; cursor: pointer; background: transparent; color: #ffd86b; border: 2px solid #ffd86b; font-weight: 700; font-family: var(--piksel); }
+.toast-btn:active { transform: translate(1px, 1px); }
+[data-tema="gelap"] .toast { background: #f3ead6; color: #1f2433; }
+[data-tema="gelap"] .toast-btn { color: #8a4b00; border-color: #8a4b00; }
+#dialog-nota textarea { width: 100%; resize: vertical; min-height: 96px; font: inherit; }
+.nota-petikan { font-size: .92rem; }
+.simp-kepala h1 { display: flex; align-items: center; gap: 10px; margin-top: 0; }
+.simp-kepala .i-tajuk svg { width: 30px; height: 30px; color: var(--utama); display: block; }
+.cip-baris { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.cip {
+  min-height: 44px; padding: 6px 12px; cursor: pointer; background: var(--kad); color: var(--teks);
+  border: 2px solid var(--sempadan); font-family: var(--piksel); font-weight: 600; box-shadow: 2px 2px 0 var(--bayang-piksel);
+}
+.cip span { display: inline-block; min-width: 1.6em; margin-left: 4px; padding: 0 4px; background: var(--bg2); font-size: .8rem; }
+.cip.aktif { background: var(--utama); color: #fff; }
+.cip.aktif span { background: rgba(255,255,255,.25); }
+[data-tema="gelap"] .cip.aktif { color: #121726; }
+.simp-kumpulan { border-top: 6px solid var(--c); }
+.simp-tajuk { display: flex; align-items: center; gap: 10px; margin-top: 0; }
+.seksyen > h2.simp-tajuk::before { display: none; }
+.simp-tajuk .i { width: 36px; height: 36px; flex: 0 0 36px; display: grid; place-items: center; background: var(--c); color: #fff; border: 2px solid var(--sempadan); }
+.simp-tajuk .i svg { width: 24px; height: 24px; }
+.simp-tajuk a { color: var(--teks); text-decoration: none; flex: 1; }
+.simp-bil { font-size: .8rem; padding: 2px 8px; background: color-mix(in srgb, var(--c) 18%, var(--kad)); border: 2px solid var(--garis); }
+.simp-senarai { list-style: none; margin: 0; padding: 0; }
+.simp-item { padding: 12px 0; border-bottom: 2px dashed var(--garis); }
+.simp-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.simp-atas { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.simp-atas .label { margin-left: 0; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--teks); border-color: color-mix(in srgb, var(--c) 45%, transparent); }
+.simp-teks { overflow-wrap: anywhere; }
+.simp-btn { margin-top: 8px; gap: 8px; }
+.simp-btn .btn { padding: 6px 12px; font-size: .9rem; }
+.simp-kosong { text-align: center; }
+.simp-kosong .i-besar svg { width: 56px; height: 56px; color: var(--teks2); }
+.simp-ulang { margin: 14px 0 4px; border-top: 6px solid var(--utama); }
+.simp-ulang-atas { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.simp-ulang-atas h2 { margin: 0; font-size: 1.05rem; }
+.kad-bab-label { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0 8px; font-family: var(--piksel); font-weight: 600; color: var(--c); }
+.kad-bab-label .i svg { width: 20px; height: 20px; display: block; }

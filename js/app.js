@@ -75,7 +75,7 @@
   function bersihPeta() { petaAktif.forEach(function (m) { try { m.remove(); } catch (e) { } }); petaAktif = []; }
 
   function papar() {
-    bersihPeta();
+    bersihPeta(); segarHalaman = null; calonTanda = {};
     var r = laluan(); var b = r.bahagian; var main = $('#utama');
     $('#nav').classList.remove('buka'); $('#btn-menu').setAttribute('aria-expanded', 'false');
     var navKey = '#/' + (b[0] && b[0] !== 'bab' ? b[0] : '');
@@ -90,6 +90,7 @@
     else if (b[0] === 'kuiz') paparKuizGabungan(main);
     else if (b[0] === 'cari') paparCari(main, r.q.q || '');
     else if (b[0] === 'tentang') paparTentang(main);
+    else if (b[0] === 'simpanan') paparSimpanan(main);
     else main.innerHTML = '<div class="kad"><h1>Halaman tidak dijumpai</h1><p><a href="#/">Kembali ke laman utama</a></p></div>';
 
     if (!(b[0] === 'bab' && r.q.s)) window.scrollTo(0, 0);
@@ -186,6 +187,7 @@
       '<a class="kad" href="#/peta"><span class="i">' + ikon('khemah') + '</span>Peta Besar</a>' +
       '<a class="kad" href="#/jadual"><span class="i">' + ikon('skrol') + '</span>Jadual Perbandingan</a>' +
       '<a class="kad" href="#/kuiz"><span class="i">' + ikon('bintang') + '</span>Kuiz Gabungan</a>' +
+      '<a class="kad pantas-penuh" href="#/simpanan"><span class="i">' + ikon('penanda') + '</span>Simpanan Saya<small>' + (Object.keys(penanda).length ? Object.keys(penanda).length + ' disimpan' : 'Belum ada') + '</small></a>' +
       '</nav>';
 
     h += '<section class="seksyen"><h2>Garis Masa Para Nabi & Bab Buku</h2>' +
@@ -199,8 +201,8 @@
         '<span class="gm-ikon">' + ikon(m.ikon) + '</span>' +
         '<' + tag + ' class="gm-kad kad"' + (ada ? ' href="#/bab/' + m.id + '"' : '') + '>' +
         (m.arab ? '<span class="arab" lang="ar">' + esc(m.arab) + '</span>' : '') +
-        '<h3>' + esc(m.tajuk) + (m.jenis === 'umum' ? '<span class="label umum">Bab umum</span>' : '') + '</h3>' +
-        '<div class="meta">Bab ' + m.no + ' · hlm. ' + esc(m.hlm) + (ada ? (dibaca[m.id] ? ' · ✓ Sudah dibaca' : '') : ' · Akan datang (Batch ' + m.batch + ')') + (GAGAL[m.id] ? ' · ⚠ fail data gagal dimuatkan' : '') + '</div>' +
+        '<h3>' + esc(m.tajuk) + (m.jenis === 'umum' ? '<span class="label umum">Bab umum</span>' : '') + (penanda['bab:' + m.id] ? '<span class="gm-reben" title="Bab disimpan" aria-label="Bab disimpan">' + ikon('penanda') + '</span>' : '') + '</h3>' +
+        '<div class="meta">Bab ' + m.no + ' · hlm. ' + esc(m.hlm) + (ada ? (dibaca[m.id] ? ' · ✓ Sudah dibaca' : '') : ' · Akan datang (Batch ' + m.batch + ')') + (bilTanda(m.id) ? ' · 🔖 ' + bilTanda(m.id) + ' simpanan' : '') + (GAGAL[m.id] ? ' · ⚠ fail data gagal dimuatkan' : '') + '</div>' +
         '</' + tag + '></li>';
     });
     h += '</ol>' +
@@ -228,6 +230,8 @@
     var sudah = !!dibaca[id];
     var senarai = babSiap(); var idx = senarai.map(function (x) { return x.id; }).indexOf(id);
     var sebelum = senarai[idx - 1], selepas = senarai[idx + 1];
+    var kBab = calon('bab', id, { tajuk: d.tajuk, h: d.hlm });
+    function liTanda(jenis, r, dalam) { var k = calon(jenis, id, r); return '<li class="ada-tanda" data-k="' + esc(k) + '">' + dalam + notaSaya(k) + btnTanda(k) + '</li>'; }
 
     var h = '<header class="bab-hero">' +
       '<span class="ikon-hero">' + ikon(m.ikon) + '</span>' +
@@ -237,6 +241,7 @@
       '<div class="meta">Bab ' + m.no + ' · Halaman bercetak ' + esc(d.hlm) + '</div>' +
       (d.pengenalan ? '<p>' + esc(d.pengenalan) + '</p>' : '') +
       '<div class="btn-baris"><button class="btn' + (sudah ? ' dibaca' : '') + '" id="btn-baca">' + (sudah ? '✓ Sudah dibaca' : 'Tandakan sudah baca') + '</button>' +
+      '<button class="btn btn-tanda-bab' + (penanda[kBab] ? ' on' : '') + '" data-tk="' + esc(kBab) + '" data-label="Simpan bab" aria-pressed="' + !!penanda[kBab] + '">' + ikon(penanda[kBab] ? 'penanda' : 'penanda0') + '<span>' + (penanda[kBab] ? 'Disimpan' : 'Simpan bab') + '</span></button>' +
       '<button class="btn" data-ke="kuiz">Mula kuiz</button></div>' +
       '</header>';
 
@@ -252,13 +257,13 @@
       d.ringkasan.map(function (r) { return '<p>' + esc(r.t) + hlm(r.h) + '</p>'; }).join('') + '</section>';
     // Isi penting
     h += '<section class="seksyen kad" id="s-isi"><h2>Isi Penting</h2><ul class="senarai-isi">' +
-      d.isiPenting.map(function (r) { return '<li>' + esc(r.t) + hlm(r.h) + '</li>'; }).join('') + '</ul></section>';
+      d.isiPenting.map(function (r) { return liTanda('isi', r, esc(r.t) + hlm(r.h)); }).join('') + '</ul></section>';
     // Peta minda
     h += '<section class="seksyen kad" id="s-minda"><h2>Peta Minda</h2><div class="peta-minda-wrap">' + petaMinda(d.petaMinda, m.warna) + '</div>' +
       '<p class="nota-tambahan">Leret ke kiri/kanan jika skrin kecil.</p></section>';
     // Garis masa
     h += '<section class="seksyen kad" id="s-masa"><h2>Garis Masa Peristiwa</h2><ol class="gm-bab">' +
-      d.garisMasa.map(function (g, i) { return '<li data-n="' + (i + 1) + '"><h3>' + esc(g.tajuk) + hlm(g.h) + '</h3><p>' + esc(g.t) + '</p></li>'; }).join('') + '</ol></section>';
+      d.garisMasa.map(function (g, i) { return liTanda('masa', g, '<h3>' + esc(g.tajuk) + hlm(g.h) + '</h3><p>' + esc(g.t) + '</p>').replace('<li ', '<li data-n="' + (i + 1) + '" '); }).join('') + '</ol></section>';
     // Lokasi
     h += '<section class="seksyen kad" id="s-lokasi"><h2>Lokasi</h2>';
     if (d.lokasi && d.lokasi.length) {
@@ -278,7 +283,7 @@
       '</div></div></div></section>';
     // Pengajaran
     h += '<section class="seksyen kad" id="s-pengajaran"><h2>Pengajaran / Iktibar</h2><ul class="senarai-isi">' +
-      d.pengajaran.map(function (r) { return '<li>' + esc(r.t) + hlm(r.h) + '</li>'; }).join('') + '</ul></section>';
+      d.pengajaran.map(function (r) { return liTanda('ajar', r, esc(r.t) + hlm(r.h)); }).join('') + '</ul></section>';
     // Watak
     h += '<section class="seksyen kad" id="s-watak"><h2>Watak Penting</h2><div class="watak-grid">' +
       d.watak.map(function (w) { return '<div class="watak"><b>' + esc(w.nama) + '</b><span>' + esc(w.peranan) + hlm(w.h) + '</span></div>'; }).join('') + '</div></section>';
@@ -322,8 +327,13 @@
     semakTab();
     if (d.lokasi && d.lokasi.length) buatPeta('peta-bab', d.lokasi.map(function (l) { return Object.assign({ warna: m.warna, bab: d.tajuk }, l); }), false);
     kuiz($('#kuiz-bab'), d.kuiz.map(function (k) { return Object.assign({ bab: id }, k); }), { simpanSkor: id });
-    kadImbas($('#kad-bab'), d.kad);
-    if (q && q.s) { var t = $('#s-' + q.s); if (t) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); }
+    var kadBab = (d.kad || []).map(function (k) { return Object.assign({ bab: id }, k); });
+    var mulaKad = 0;
+    if (q && q.k && q.k.indexOf('kad:') === 0) kadBab.forEach(function (k, i) { if (kunciTanda('kad', id, k.d) === q.k) mulaKad = i; });
+    kadImbas($('#kad-bab'), kadBab, { mula: mulaKad });
+    var sasar = q && q.k ? $('[data-k="' + selK(q.k) + '"]', main) : null;
+    if (sasar) sorot(sasar);
+    else if (q && q.s) { var t = $('#s-' + q.s); if (t) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60); }
   }
 
   /* ---------------- Peta minda (SVG) ---------------- */
@@ -437,15 +447,20 @@
   }
 
   /* ---------------- Kad imbas ---------------- */
-  function kadImbas(bekas, kad) {
+  function kadImbas(bekas, kad, opsyen) {
+    opsyen = opsyen || {};
     if (!kad || !kad.length) { bekas.innerHTML = '<p>Tiada kad.</p>'; return; }
-    var i = 0, susunan = kad.slice();
+    var i = Math.min(opsyen.mula || 0, kad.length - 1), susunan = kad.slice();
     function lukis() {
       var k = susunan[i];
-      bekas.innerHTML = '<div class="kad-imbas" tabindex="0" role="button" aria-label="Kad imbas: ketik untuk terbalikkan"><div class="dalam">' +
+      var kk = k.bab ? calon('kad', k.bab, k) : '';
+      var mb = opsyen.tunjukBab && k.bab ? meta(k.bab) : null;
+      bekas.innerHTML = (mb ? '<div class="kad-bab-label" style="--c:' + esc(mb.warna) + '"><span class="i">' + ikon(mb.ikon) + '</span>' + esc(mb.tajuk) + '</div>' : '') +
+        '<div class="kad-imbas" tabindex="0" role="button" aria-label="Kad imbas: ketik untuk terbalikkan"' + (kk ? ' data-k="' + esc(kk) + '"' : '') + '><div class="dalam">' +
         '<div class="muka depan">' + esc(k.d) + '<div class="petunjuk">Ketik untuk lihat jawapan</div></div>' +
         '<div class="muka belakang"><div>' + esc(k.b) + '</div><div style="margin-top:8px">' + hlm(k.h) + '</div></div></div></div>' +
-        '<div class="kad-nav"><button class="btn" id="kad-sblm" aria-label="Kad sebelum">←</button><span>' + (i + 1) + ' / ' + susunan.length + '</span><button class="btn" id="kad-slps" aria-label="Kad seterusnya">→</button><button class="btn" id="kad-kocok">Rawakkan</button></div>';
+        '<div class="kad-nav"><button class="btn" id="kad-sblm" aria-label="Kad sebelum">←</button><span>' + (i + 1) + ' / ' + susunan.length + '</span><button class="btn" id="kad-slps" aria-label="Kad seterusnya">→</button><button class="btn" id="kad-kocok">Rawakkan</button>' +
+        (kk ? '<button class="btn btn-tanda-kad' + (penanda[kk] ? ' on' : '') + '" data-tk="' + esc(kk) + '" data-label="Simpan kad" aria-pressed="' + !!penanda[kk] + '">' + ikon(penanda[kk] ? 'penanda' : 'penanda0') + '<span>' + (penanda[kk] ? 'Disimpan' : 'Simpan kad') + '</span></button>' : '') + '</div>';
       var ki = $('.kad-imbas', bekas);
       function flip() { ki.classList.toggle('flip'); }
       ki.addEventListener('click', flip);
@@ -682,7 +697,8 @@
       '<li><b>Catatan Ibnu Katsir</b> menghimpunkan penilaian beliau tentang riwayat yang lemah atau Israiliyyat.</li>' +
       '<li><span class="tanda-tambahan">Maklumat tambahan</span> menandakan maklumat yang bukan daripada buku, contohnya koordinat peta.</li>' +
       '<li>Ayat al-Quran hanya dipaparkan sebagai rujukan surah dan nombor ayat seperti dalam buku.</li>' +
-      '<li>Kemajuan bacaan dan skor kuiz disimpan dalam pelayar anda sahaja.</li></ul>' +
+      '<li>Kemajuan bacaan dan skor kuiz disimpan dalam pelayar anda sahaja.</li>' +
+      '<li>Ketik ikon penanda untuk menyimpan bab, isi penting, peristiwa, pengajaran atau kad imbas. Semuanya terkumpul di halaman <a href="#/simpanan">Simpanan Saya</a>, dan boleh dieksport sebagai fail kecil (JSON).</li></ul>' +
       '<h3>Adab visual</h3><p>Aplikasi ini tidak memaparkan wajah atau tubuh para nabi, isteri dan sahabat mereka, dan tidak melukis malaikat dalam bentuk manusia. Semua ilustrasi ialah seni piksel SVG asli: landskap, khemah, unta, pokok kurma, corak geometri Islam dan khat nama.</p>' +
       '<p class="muted">Versi data: ' + esc(MANIFEST.versi) + ' (' + esc(MANIFEST.dikemaskini) + ').</p>' +
       '<div class="btn-baris"><button class="btn" id="btn-reset">Padam kemajuan bacaan & skor</button></div></section>';
@@ -690,6 +706,277 @@
       dibaca = {}; skor = {}; simpan('kpn-dibaca', dibaca); simpan('kpn-skor', skor);
       this.textContent = '✓ Kemajuan telah dipadam'; this.disabled = true;
     });
+  }
+
+  /* ---------------- Simpanan Saya (penanda) ----------------
+   * Disimpan dalam localStorage 'kpn-simpanan' sebagai { kunci: rekod }.
+   * Kunci stabil berdasarkan kandungan (bukan kedudukan), jadi kekal walaupun batch baharu ditambah:
+   *   bab:<id> · isi:<id>:<cincang t> · masa:<id>:<cincang tajuk|t> · ajar:<id>:<cincang t> · kad:<id>:<cincang d>
+   */
+  var KUNCI_SIMPANAN = 'kpn-simpanan';
+  var JENIS_TANDA = { bab: 'Bab', isi: 'Isi Penting', masa: 'Peristiwa', ajar: 'Pengajaran', kad: 'Kad Imbas' };
+  var SUSUNAN_JENIS = ['bab', 'isi', 'masa', 'ajar', 'kad'];
+  var SEKSYEN_JENIS = { isi: 'isi', masa: 'masa', ajar: 'pengajaran', kad: 'kad' };
+  var penanda = ambil(KUNCI_SIMPANAN, {});
+  if (!penanda || typeof penanda !== 'object' || Array.isArray(penanda)) penanda = {};
+  var calonTanda = {};      // rekod item yang sedang dipaparkan (untuk butang simpan)
+  var segarHalaman = null;  // dipanggil apabila simpanan berubah (halaman Simpanan Saya)
+
+  function cincang(s) { s = String(s || ''); var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function kunciTanda(jenis, bab, teks) { return jenis === 'bab' ? 'bab:' + bab : jenis + ':' + bab + ':' + cincang(teks); }
+  function simpanPenanda() { simpan(KUNCI_SIMPANAN, penanda); }
+  function bilTanda(bab) { return Object.keys(penanda).filter(function (k) { return penanda[k].bab === bab; }).length; }
+  function pendek(s, n) { s = String(s || ''); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+  function selK(k) { return window.CSS && CSS.escape ? CSS.escape(k) : String(k).replace(/["\\]/g, '\\$&'); }
+
+  // Daftar satu item yang boleh disimpan dan pulangkan kuncinya
+  function calon(jenis, bab, item) {
+    var r = { jenis: jenis, bab: bab, h: item.h || '' };
+    if (jenis === 'bab') { r.t = item.tajuk; }
+    else if (jenis === 'masa') { r.tajuk = item.tajuk; r.t = item.t; }
+    else if (jenis === 'kad') { r.t = item.d; r.b = item.b; }
+    else { r.t = item.t; }
+    var teks = jenis === 'masa' ? item.tajuk + '|' + item.t : (jenis === 'kad' ? item.d : item.t);
+    r.k = kunciTanda(jenis, bab, teks);
+    calonTanda[r.k] = r;
+    return r.k;
+  }
+  function labelTanda(k, ada) {
+    var r = penanda[k] || calonTanda[k] || {};
+    return (ada ? 'Buang daripada simpanan: ' : 'Simpan: ') + pendek(r.tajuk || r.t, 60);
+  }
+  function btnTanda(k) {
+    var ada = !!penanda[k];
+    return '<button type="button" class="btn-tanda' + (ada ? ' on' : '') + '" data-tk="' + esc(k) + '" aria-pressed="' + ada + '" aria-label="' + esc(labelTanda(k, ada)) + '" title="' + (ada ? 'Buang simpanan' : 'Simpan') + '">' + ikon(ada ? 'penanda' : 'penanda0') + '</button>';
+  }
+  function notaSaya(k) {
+    var n = penanda[k] && penanda[k].nota;
+    return '<p class="nota-saya" data-nk="' + esc(k) + '"' + (n ? '' : ' hidden') + '><b>Nota saya:</b> <span>' + esc(n || '') + '</span></p>';
+  }
+  function teksBtnBesar(el, ada) {
+    var label = el.getAttribute('data-label') || 'Simpan';
+    el.innerHTML = ikon(ada ? 'penanda' : 'penanda0') + '<span>' + (ada ? 'Disimpan' : label) + '</span>';
+  }
+
+  // Kemas kini semua butang & nota untuk satu kunci pada halaman semasa
+  function segarTanda(k) {
+    var ada = !!penanda[k];
+    $$('[data-tk="' + selK(k) + '"]').forEach(function (el) {
+      el.classList.toggle('on', ada);
+      el.setAttribute('aria-pressed', ada ? 'true' : 'false');
+      if (el.classList.contains('btn-tanda')) { el.innerHTML = ikon(ada ? 'penanda' : 'penanda0'); el.setAttribute('aria-label', labelTanda(k, ada)); el.title = ada ? 'Buang simpanan' : 'Simpan'; }
+      else teksBtnBesar(el, ada);
+    });
+    $$('.nota-saya[data-nk="' + selK(k) + '"]').forEach(function (p) {
+      var n = penanda[k] && penanda[k].nota;
+      p.hidden = !n; $('span', p).textContent = n || '';
+    });
+    if (segarHalaman) segarHalaman();
+  }
+
+  function togolTanda(k) {
+    if (penanda[k]) {
+      var lama = penanda[k];
+      delete penanda[k]; simpanPenanda(); segarTanda(k);
+      toast('Dibuang daripada simpanan', [{ t: 'Undo', f: function () { penanda[k] = lama; simpanPenanda(); segarTanda(k); toast('Dipulihkan ✓'); } }]);
+    } else {
+      var r = calonTanda[k]; if (!r) return;
+      penanda[k] = Object.assign({}, r, { nota: '', masa: Date.now() });
+      simpanPenanda(); segarTanda(k);
+      toast('Disimpan ✓', [
+        { t: 'Nota', f: function () { suntingNota(k); } },
+        { t: 'Undo', f: function () { delete penanda[k]; simpanPenanda(); segarTanda(k); toast('Dibatalkan'); } }
+      ]);
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-tk]');
+    if (b) { e.preventDefault(); e.stopPropagation(); togolTanda(b.getAttribute('data-tk')); }
+  });
+
+  // Toast ringkas dengan butang tindakan (Undo / Nota)
+  var toastTm;
+  function toast(mesej, tindakan) {
+    var el = $('#toast');
+    if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite'); document.body.appendChild(el); }
+    el.innerHTML = '<span class="toast-teks">' + esc(mesej) + '</span>' + (tindakan || []).map(function (t, i) { return '<button type="button" class="toast-btn" data-i="' + i + '">' + esc(t.t) + '</button>'; }).join('');
+    $$('.toast-btn', el).forEach(function (b) {
+      b.addEventListener('click', function () { var t = tindakan[+this.getAttribute('data-i')]; tutupToast(); t.f(); });
+    });
+    el.hidden = false; el.classList.add('buka');
+    clearTimeout(toastTm); toastTm = setTimeout(tutupToast, tindakan && tindakan.length ? 6000 : 2500);
+  }
+  function tutupToast() { var el = $('#toast'); if (el) { el.classList.remove('buka'); el.hidden = true; } clearTimeout(toastTm); }
+
+  // Dialog nota (tanpa window.prompt)
+  function suntingNota(k) {
+    var r = penanda[k]; if (!r) return;
+    var lepas = document.activeElement;
+    var lat = document.createElement('div');
+    lat.className = 'dialog-latar'; lat.id = 'dialog-nota';
+    lat.innerHTML = '<div class="dialog kad" role="dialog" aria-modal="true" aria-labelledby="nota-tajuk">' +
+      '<h2 id="nota-tajuk">Nota simpanan</h2>' +
+      '<p class="muted nota-petikan">' + esc(pendek(r.tajuk || r.t, 140)) + ' ' + hlm(r.h) + '</p>' +
+      '<label for="nota-teks" class="sr-only">Nota</label>' +
+      '<textarea id="nota-teks" class="input" rows="4" maxlength="300" placeholder="Cth: hafal untuk kelas Jumaat">' + esc(r.nota || '') + '</textarea>' +
+      '<div class="btn-baris" style="margin-top:12px"><button type="button" class="btn utama" id="nota-simpan">Simpan nota</button><button type="button" class="btn" id="nota-batal">Batal</button></div></div>';
+    document.body.appendChild(lat);
+    var ta = $('#nota-teks', lat); ta.focus();
+    function tutup() { lat.remove(); document.removeEventListener('keydown', kekunci); if (lepas && lepas.focus) try { lepas.focus(); } catch (e) { } }
+    function kekunci(e) { if (e.key === 'Escape') tutup(); }
+    document.addEventListener('keydown', kekunci);
+    lat.addEventListener('click', function (e) { if (e.target === lat) tutup(); });
+    $('#nota-batal', lat).addEventListener('click', tutup);
+    $('#nota-simpan', lat).addEventListener('click', function () {
+      if (penanda[k]) { penanda[k].nota = ta.value.trim().slice(0, 300); penanda[k].masa = Date.now(); simpanPenanda(); }
+      tutup(); segarTanda(k); toast(penanda[k] && penanda[k].nota ? 'Nota disimpan ✓' : 'Nota dikosongkan');
+    });
+  }
+
+  // Pautan terus ke item dalam bab
+  function pautanTanda(r) {
+    if (r.jenis === 'bab') return '#/bab/' + r.bab;
+    return '#/bab/' + r.bab + '?s=' + SEKSYEN_JENIS[r.jenis] + '&k=' + encodeURIComponent(r.k);
+  }
+  function sorot(el) {
+    if (!el) return;
+    setTimeout(function () {
+      el.scrollIntoView({ block: 'center' });
+      el.classList.add('sorot');
+      setTimeout(function () { el.classList.remove('sorot'); }, 2600);
+    }, 80);
+  }
+
+  /* ---------------- Halaman Simpanan Saya ---------------- */
+  var simpTapis = 'semua', simpCari = '';
+  function paparSimpanan(main) {
+    function semua() { return Object.keys(penanda).map(function (k) { return penanda[k]; }); }
+    function kadDitanda() {
+      return semua().filter(function (r) { return r.jenis === 'kad'; }).sort(function (a, b) { return urutBab(a.bab) - urutBab(b.bab) || (a.masa || 0) - (b.masa || 0); })
+        .map(function (r) { calonTanda[r.k] = r; return { d: r.t, b: r.b, h: r.h, bab: r.bab, k: r.k }; });
+    }
+    function urutBab(id) { for (var i = 0; i < MANIFEST.bab.length; i++) if (MANIFEST.bab[i].id === id) return i; return 999; }
+
+    main.innerHTML = '<section class="kad seksyen simp-kepala"><h1><span class="i-tajuk">' + ikon('penanda') + '</span>Simpanan Saya</h1>' +
+      '<p class="muted">Bab, isi penting, peristiwa, pengajaran dan kad imbas yang anda tandakan dengan ikon penanda. Semuanya disimpan dalam pelayar ini sahaja, jadi boleh dibuka tanpa internet. Gunakan <b>Eksport</b> untuk menyimpan salinan atau memindahkannya ke peranti lain.</p>' +
+      '<div class="btn-baris"><button type="button" class="btn utama" id="btn-ulang-kad"></button>' +
+      '<button type="button" class="btn" id="btn-eksport">⬇ Eksport</button>' +
+      '<label class="btn" for="fail-import" tabindex="0" role="button">⬆ Import</label><input type="file" id="fail-import" accept=".json,application/json" hidden></div>' +
+      '<div id="simp-ulang"></div>' +
+      '<div class="cip-baris" id="simp-tapis" role="group" aria-label="Tapis jenis simpanan"></div>' +
+      '<input class="input" id="simp-cari" type="search" placeholder="Cari dalam simpanan atau nota…" autocomplete="off" value="' + esc(simpCari) + '">' +
+      '</section><div id="simp-senarai"></div>';
+
+    function lukis() {
+      var rekod = semua();
+      var kad = rekod.filter(function (r) { return r.jenis === 'kad'; }).length;
+      var bu = $('#btn-ulang-kad');
+      bu.innerHTML = ikon('penanda') + '<span>Ulang kaji kad ditanda (' + kad + ')</span>'; bu.disabled = !kad;
+      $('#btn-eksport').disabled = !rekod.length;
+      var bil = { semua: rekod.length }; SUSUNAN_JENIS.forEach(function (j) { bil[j] = 0; });
+      rekod.forEach(function (r) { bil[r.jenis] = (bil[r.jenis] || 0) + 1; });
+      $('#simp-tapis').innerHTML = ['semua'].concat(SUSUNAN_JENIS).map(function (j) {
+        return '<button type="button" class="cip' + (simpTapis === j ? ' aktif' : '') + '" data-tapis="' + j + '" aria-pressed="' + (simpTapis === j) + '">' + (j === 'semua' ? 'Semua' : JENIS_TANDA[j]) + ' <span>' + (bil[j] || 0) + '</span></button>';
+      }).join('');
+      $$('#simp-tapis .cip').forEach(function (b) { b.addEventListener('click', function () { simpTapis = this.getAttribute('data-tapis'); lukis(); }); });
+
+      var cari = normal(simpCari.trim());
+      var tapis = rekod.filter(function (r) {
+        if (simpTapis !== 'semua' && r.jenis !== simpTapis) return false;
+        if (!cari) return true;
+        var m = meta(r.bab);
+        return normal([r.t, r.b, r.tajuk, r.nota, m ? m.tajuk : ''].join(' ')).indexOf(cari) > -1;
+      });
+      var out = $('#simp-senarai');
+      if (!rekod.length) {
+        out.innerHTML = '<div class="kad seksyen simp-kosong"><span class="i-besar">' + ikon('penanda0') + '</span><h2>Belum ada simpanan</h2>' +
+          '<p>Buka mana-mana bab, kemudian ketik ikon penanda di sebelah isi penting, peristiwa garis masa atau pengajaran. Anda juga boleh menyimpan seluruh bab (butang <b>Simpan bab</b>) atau kad imbas (butang <b>Simpan kad</b>).</p>' +
+          '<a class="btn" href="#/">Pilih bab di laman utama</a></div>';
+        return;
+      }
+      if (!tapis.length) { out.innerHTML = '<div class="kad seksyen"><p>Tiada simpanan yang sepadan dengan tapisan atau carian ini.</p></div>'; return; }
+      var kump = {};
+      tapis.forEach(function (r) { (kump[r.bab] = kump[r.bab] || []).push(r); });
+      var h = '';
+      Object.keys(kump).sort(function (a, b) { return urutBab(a) - urutBab(b); }).forEach(function (id) {
+        var m = meta(id) || { tajuk: id, warna: '#7a6a55', ikon: 'buku' };
+        var item = kump[id].sort(function (a, b) { return SUSUNAN_JENIS.indexOf(a.jenis) - SUSUNAN_JENIS.indexOf(b.jenis) || (a.masa || 0) - (b.masa || 0); });
+        h += '<section class="kad seksyen simp-kumpulan" style="--c:' + esc(m.warna) + '">' +
+          '<h2 class="simp-tajuk"><span class="i">' + ikon(m.ikon) + '</span><a href="#/bab/' + esc(id) + '">' + esc(m.tajuk) + '</a><span class="simp-bil">' + item.length + '</span></h2><ul class="simp-senarai">';
+        item.forEach(function (r) {
+          var teks = r.jenis === 'bab' ? '<b>Seluruh bab</b>' + (m.hlm ? ' · hlm. ' + esc(m.hlm) : '') :
+            r.jenis === 'masa' ? '<b>' + esc(r.tajuk) + '</b><br>' + esc(r.t) :
+            r.jenis === 'kad' ? '<b>' + esc(r.t) + '</b><br><span class="muted">Jawapan: ' + esc(r.b) + '</span>' : esc(r.t);
+          h += '<li class="simp-item">' +
+            '<div class="simp-atas"><span class="label jenis-' + r.jenis + '">' + JENIS_TANDA[r.jenis] + '</span>' + (r.jenis !== 'bab' ? hlm(r.h) : '') + '</div>' +
+            '<div class="simp-teks">' + teks + '</div>' +
+            (r.nota ? '<p class="nota-saya"><b>Nota saya:</b> ' + esc(r.nota) + '</p>' : '') +
+            '<div class="btn-baris simp-btn"><a class="btn" href="' + pautanTanda(r) + '">Buka</a>' +
+            '<button type="button" class="btn" data-nota="' + esc(r.k) + '">' + (r.nota ? 'Ubah nota' : 'Tambah nota') + '</button>' +
+            '<button type="button" class="btn" data-buang="' + esc(r.k) + '">Buang</button></div></li>';
+        });
+        h += '</ul></section>';
+      });
+      out.innerHTML = h;
+      $$('[data-nota]', out).forEach(function (b) { b.addEventListener('click', function () { suntingNota(this.getAttribute('data-nota')); }); });
+      $$('[data-buang]', out).forEach(function (b) { b.addEventListener('click', function () { togolTanda(this.getAttribute('data-buang')); }); });
+    }
+    segarHalaman = function () { if ($('#simp-senarai')) lukis(); };
+    lukis();
+
+    var tm;
+    $('#simp-cari').addEventListener('input', function () { var v = this.value; clearTimeout(tm); tm = setTimeout(function () { simpCari = v; lukis(); }, 150); });
+    $('#btn-ulang-kad').addEventListener('click', function () {
+      var kad = kadDitanda(); if (!kad.length) return;
+      var bek = $('#simp-ulang');
+      bek.innerHTML = '<div class="simp-ulang kad"><div class="simp-ulang-atas"><h2>Ulang kaji kad ditanda</h2><button type="button" class="btn" id="tutup-ulang">Tutup</button></div><div id="kad-ulang"></div></div>';
+      kadImbas($('#kad-ulang'), kad, { tunjukBab: true });
+      $('#tutup-ulang').addEventListener('click', function () { bek.innerHTML = ''; });
+      bek.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+    $('#btn-eksport').addEventListener('click', function () {
+      var data = { app: 'kisah-para-nabi', versi: 1, dieksport: new Date().toISOString(), simpanan: semua() };
+      var blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
+      var a = document.createElement('a'); var t = new Date();
+      a.href = URL.createObjectURL(blob);
+      a.download = 'kisah-para-nabi-simpanan-' + t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2) + '.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      toast('Fail eksport dimuat turun ✓');
+    });
+    var lblImport = $('label[for="fail-import"]');
+    lblImport.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#fail-import').click(); } });
+    $('#fail-import').addEventListener('change', function () {
+      var f = this.files && this.files[0]; var inp = this; if (!f) return;
+      var fr = new FileReader();
+      fr.onload = function () {
+        var n = importSimpanan(fr.result);
+        inp.value = '';
+        if (n < 0) toast('Fail tidak sah. Pilih fail eksport Kisah Para Nabi (.json).');
+        else { lukis(); toast(n ? n + ' simpanan diimport ✓' : 'Tiada simpanan baharu dalam fail ini'); }
+      };
+      fr.readAsText(f);
+    });
+  }
+
+  // Gabungkan fail import; rekod lebih baharu (masa) menang. Pulangkan bilangan ditambah/dikemas kini, atau -1 jika tidak sah.
+  function importSimpanan(teks) {
+    var data; try { data = JSON.parse(teks); } catch (e) { return -1; }
+    var senarai = Array.isArray(data) ? data : (data && Array.isArray(data.simpanan) ? data.simpanan : (data && typeof data === 'object' ? Object.keys(data).map(function (k) { return data[k]; }) : null));
+    if (!senarai) return -1;
+    var n = 0, sah = 0;
+    senarai.forEach(function (r) {
+      if (!r || typeof r !== 'object' || typeof r.k !== 'string' || !JENIS_TANDA[r.jenis] || typeof r.bab !== 'string') return;
+      sah++;
+      var bersih = { k: r.k.slice(0, 120), jenis: r.jenis, bab: r.bab.slice(0, 60), t: String(r.t || '').slice(0, 2000), h: String(r.h || '').slice(0, 40), nota: String(r.nota || '').slice(0, 300), masa: +r.masa || Date.now() };
+      if (r.b != null) bersih.b = String(r.b).slice(0, 2000);
+      if (r.tajuk != null) bersih.tajuk = String(r.tajuk).slice(0, 300);
+      var ada = penanda[bersih.k];
+      if (!ada || (bersih.masa > (ada.masa || 0))) { penanda[bersih.k] = bersih; n++; }
+    });
+    if (!sah && senarai.length) return -1;
+    simpanPenanda();
+    return n;
   }
 
   /* ---------------- Mula ---------------- */
