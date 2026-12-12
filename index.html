@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="css/style.css?v=19">
+<link rel="stylesheet" href="css/style.css?v=20">
 <script>
   // Pasang tema lebih awal supaya tiada "kelipan" warna.
   (function () {
@@ -25,6 +25,8 @@
       // Mod cerah ialah lalai; mod gelap hanya jika pengguna memilihnya.
       var t = localStorage.getItem('kpn-tema') === 'gelap' ? 'gelap' : 'cerah';
       document.documentElement.setAttribute('data-tema', t);
+      // Kunci potret: hidup secara lalai (berkesan pada telefon sahaja).
+      document.documentElement.setAttribute('data-potret', localStorage.getItem('kpn-potret') === '0' ? '0' : '1');
     } catch (e) {}
   })();
 </script>
@@ -76,10 +78,11 @@
 </div>
 
 <!-- Senarai bab (dikemas kini setiap batch), kemudian aplikasi memuatkan fail data bab yang sudah siap. -->
-<script src="data/manifest.js?v=19"></script>
-<script src="js/icons.js?v=19"></script>
+<script src="data/manifest.js?v=20"></script>
+<script src="js/icons.js?v=20"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="js/app.js?v=19"></script>
-<script src="js/pasang.js?v=19"></script>
+<script src="js/app.js?v=20"></script>
+<script src="js/pasang.js?v=20"></script>
+<script src="js/potret.js?v=20"></script>
 </body>
 </html>

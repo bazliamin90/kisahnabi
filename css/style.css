@@ -468,3 +468,31 @@ mark { background: #ffe08a; color: inherit; padding: 0 2px; }
 .sambung-meta { font-size: .88rem; color: var(--teks2); }
 .sambung-anak { flex: 0 0 auto; width: 44px; height: 44px; display: grid; place-items: center; background: var(--c); color: #fff; border: 2px solid var(--sempadan); box-shadow: 2px 2px 0 var(--bayang-piksel); font-size: 1rem; }
 [data-tema="gelap"] .sambung-teks small { color: color-mix(in srgb, var(--c) 45%, #fff); }
+
+/* ---------- Kunci potret (Batch 18d) ---------- */
+.suis-potret {
+  display: none; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 8px 10px; margin-top: 4px; cursor: pointer;
+  background: transparent; color: var(--teks); border: 2px dashed var(--garis); font-family: var(--piksel); font-weight: 600; font-size: 1rem; text-align: left;
+}
+@media (pointer: coarse) and (max-width: 899px) { .suis-potret { display: flex; } }
+.sp-ikon svg { width: 22px; height: 22px; display: block; color: var(--utama); }
+.sp-label { flex: 1; }
+.sp-togol { position: relative; width: 44px; height: 24px; flex: 0 0 44px; background: var(--bg2); border: 2px solid var(--sempadan); }
+.sp-togol i { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: var(--teks2); transition: left .15s steps(3); }
+.suis-potret[aria-checked="true"] .sp-togol { background: var(--utama); }
+.suis-potret[aria-checked="true"] .sp-togol i { left: 22px; background: #fff; }
+.sp-status { min-width: 3.4em; font-size: .8rem; color: var(--teks2); }
+.kunci-potret { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  html[data-potret="1"] .kunci-potret {
+    display: grid; place-items: center; position: fixed; inset: 0; z-index: 2000; padding: 16px;
+    background: var(--bg, #f4ecd8); background-image: url("../img/corak.svg"); color: var(--teks); text-align: center;
+  }
+  html[data-potret="1"] body { overflow: hidden; }
+}
+.kp-isi { max-width: 420px; padding: 18px 20px; background: var(--kad); border: var(--px) solid var(--sempadan); box-shadow: 4px 4px 0 var(--bayang-piksel); }
+.kp-telefon { width: 64px; height: 64px; color: var(--utama); animation: kp-pusing 2.4s steps(1) infinite; }
+@keyframes kp-pusing { 0%, 45% { transform: rotate(90deg); } 50%, 100% { transform: rotate(0deg); } }
+.kp-tajuk { margin: 8px 0 6px; font-family: var(--piksel); font-weight: 700; font-size: 1.1rem; }
+.kp-nota { margin: 0 0 12px; font-size: .9rem; color: var(--teks2); }
+@media print { .kunci-potret, .suis-potret { display: none !important; } }
